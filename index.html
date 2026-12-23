@@ -52,6 +52,8 @@
     background: var(--ivory);
     color: var(--ink);
     overflow-x: hidden;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     padding-bottom: env(safe-area-inset-bottom);
   }
 
@@ -202,7 +204,7 @@
     flex-direction: column;
     justify-content: flex-end;
     overflow: hidden;
-    background: #07101f url("hero/poster-desktop.webp") center/cover no-repeat;
+    background: #07101f url("assets/hero/poster-desktop.webp") center/cover no-repeat;
   }
 
   .hero video {
@@ -216,14 +218,34 @@
 
   @media (max-width: 767px) {
     .hero {
-      background-image: url("hero/poster-mobile.webp");
+      background-image: url("assets/hero/poster-mobile.webp");
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero video {
-      display: none;
-    }
+  .hero-video-toggle {
+    position: absolute;
+    right: clamp(14px, 2.4vw, 28px);
+    bottom: clamp(12px, 2vw, 22px);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(7, 16, 31, 0.50);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.90);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .hero-video-toggle:hover {
+    background: rgba(7, 16, 31, 0.78);
+    border-color: rgba(255, 255, 255, 0.68);
   }
 
   .hero-scrim {
@@ -942,7 +964,7 @@
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#home">
-      <img src="dslab.png" alt="DSLab logo">
+      <img src="assets/brand/dslab.png" alt="DSLab logo">
       <div class="brand-text">
         <span class="brand-title">DSLab</span>
         <span class="brand-sub">AICT Data Science Lab</span>
@@ -961,14 +983,11 @@
 
 <!-- ── Hero ── -->
 <section class="hero" id="home">
-  <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="hero/poster-desktop.jpg" aria-hidden="true">
-    <source src="hero/hero-mobile.webm" type="video/webm" media="(max-width: 767px)">
-    <source src="hero/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
-    <source src="hero/hero-tablet.mp4" type="video/mp4" media="(max-width: 1199px)">
-    <source src="hero/hero-desktop.webm" type="video/webm">
-    <source src="hero/hero-desktop.mp4" type="video/mp4">
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero/poster-desktop.jpg" aria-hidden="true">
+    <source src="assets/hero/hero-desktop.mp4" type="video/mp4">
   </video>
   <div class="hero-scrim"></div>
+  <button class="hero-video-toggle" id="heroVideoToggle" type="button" aria-label="배경 영상 일시정지">❚❚ 일시정지</button>
   <div class="hero-inner">
     <div class="hero-copy">
       <h1 class="hero-title">
@@ -979,7 +998,6 @@
       <p class="hero-affil">ADVANCED INSTITUTE OF CONVERGENCE TECHNOLOGY · AICT</p>
       <p class="hero-lead">
         A data-driven laboratory to learn, discover, and innovate for a better world.
-        차세대융합기술연구원 데이터사이언스랩의 연구 분야와 과제·구성원 아카이브입니다.
       </p>
       <div class="hero-actions">
         <a class="btn-outline" href="#projects">연구 과제 보기 ↗</a>
@@ -1032,44 +1050,13 @@
         <p class="section-kicker">LATEST FROM DSLAB</p>
         <h2 class="section-heading">News &amp; Papers</h2>
         <p class="section-desc">
-          기존 <strong>www.bigdata.re.kr</strong> 기록과 공개 학술 DB(DBpia·earticle)에서 확인된 대표 논문·연구 소식입니다.
+          데이터사이언스랩의 최신 연구 소식과 대표 논문입니다.
         </p>
-        <a class="section-action" href="#position">업데이트·문의 ↗</a>
+        <a class="section-action" href="#position">문의하기 ↗</a>
       </div>
       <div class="carousel-wrap">
         <div class="carousel" id="newsCarousel" aria-label="DSLab news and publications">
-          <article class="news-card">
-            <img src="news-data.png" alt="연구실 홈페이지 리뉴얼">
-            <div class="news-card-body">
-              <p class="news-meta">DEC 2026 · RENEWAL DRAFT</p>
-              <h3 class="news-title">DSLab 새 홈페이지 리뉴얼 초안</h3>
-              <p class="news-foot">www.bigdata.re.kr의 과제 15건·구성원 12명 자료를 바탕으로 구성했습니다.</p>
-            </div>
-          </article>
-          <article class="news-card">
-            <img src="news-edge.png" alt="카메라와 레이다 낙상 감지 연구">
-            <div class="news-card-body">
-              <p class="news-meta">DEC 2023 · KSC 2023</p>
-              <h3 class="news-title">카메라와 레이다를 이용한 요양병원 내의 낙상 감지 시스템 개발</h3>
-              <p class="news-foot">김예빈, 이정현, 송규원 · 한국정보과학회 학술발표논문집</p>
-            </div>
-          </article>
-          <article class="news-card">
-            <img src="news-data.png" alt="마이크로서비스 배포 기법">
-            <div class="news-card-body">
-              <p class="news-meta">MAY 2022 · 한국차세대컴퓨팅학회</p>
-              <h3 class="news-title">명세와 BCE 패턴을 활용한 컨테이너 기반 마이크로서비스 배포 기법</h3>
-              <p class="news-foot">송규원, 정진호, 정수민, 박준석, 염근혁 · 춘계학술대회</p>
-            </div>
-          </article>
-          <article class="news-card">
-            <img src="news-edge.png" alt="학술논문 메타데이터 연구">
-            <div class="news-card-body">
-              <p class="news-meta">DEC 2020 · KSC 2020</p>
-              <h3 class="news-title">학술논문의 메타데이터 분석을 통한 연구자 관계성 분석</h3>
-              <p class="news-foot">임윤정, 송규원, 박혜원, 조민상, 박병현, 정현준 · 학술 인적 네트워크 연구</p>
-            </div>
-          </article>
+          <div style="padding: 24px 6px; color: var(--muted); font-size: 14px;">데이터를 불러오는 중입니다...</div>
         </div>
       </div>
     </div>
@@ -1081,46 +1068,18 @@
   <div class="section-inner">
     <div class="editorial-split">
       <div>
-        <p class="section-kicker">DSLAB RESEARCH ARCHIVE</p>
+        <p class="section-kicker">RESEARCH OVERVIEW</p>
         <h2 class="section-heading">Research<br>At a Glance</h2>
         <p class="section-desc">
-          기존 홈페이지에 등재된 정부·산업체 R&amp;D 과제와 연구실 구성원 현황입니다.
-        </p>
-        <p class="legacy-note">
-          * 기존 사이트(2024년 업데이트 기준)의 상태를 그대로 옮겼으며, 2024~2026년 종료 과제 여부 및 신규 인원 반영이 필요합니다.
+          정부·산업체 R&amp;D 과제와 연구실 구성원 현황입니다.
         </p>
       </div>
       <div class="stat-area">
         <div class="stat-big">
-          <span class="stat-num" id="statTotal">15</span>
+          <span class="stat-num" id="statTotal">—</span>
           <span class="stat-unit">R&amp;D projects</span>
         </div>
-        <div class="stat-grid" id="statGrid">
-          <div class="stat-cell lead">
-            <span class="stat-label">Ongoing (기존 표기)</span>
-            <span class="stat-val">7</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-label">Finished</span>
-            <span class="stat-val">8</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-label">Members</span>
-            <span class="stat-val">7</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-label">행정안전부</span>
-            <span class="stat-val">4</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-label">과기정통부</span>
-            <span class="stat-val">3</span>
-          </div>
-          <div class="stat-cell">
-            <span class="stat-label">해양수산부</span>
-            <span class="stat-val">3</span>
-          </div>
-        </div>
+        <div class="stat-grid" id="statGrid"></div>
       </div>
     </div>
   </div>
@@ -1132,14 +1091,14 @@
     <p class="section-kicker">R&amp;D PROJECTS</p>
     <h2 class="section-heading">Projects</h2>
     <p class="section-desc">
-      기존 사이트 오탈자(산업통상자원부·과학기술정보통신부)를 바로잡아 정리한 15건의 수행 과제입니다.
+      데이터사이언스랩의 주요 수행 과제 목록입니다.
     </p>
 
     <div class="filter-bar">
       <div class="chip-row" role="tablist" aria-label="Filter projects">
-        <button class="chip active" type="button" data-status="all" id="chipAll">All (15)</button>
-        <button class="chip" type="button" data-status="Ongoing" id="chipOngoing">Ongoing (7)</button>
-        <button class="chip" type="button" data-status="Finished" id="chipFinished">Finished (8)</button>
+        <button class="chip active" type="button" data-status="all" id="chipAll">All</button>
+        <button class="chip" type="button" data-status="Ongoing" id="chipOngoing">Ongoing</button>
+        <button class="chip" type="button" data-status="Finished" id="chipFinished">Finished</button>
       </div>
       <input class="search-input" type="search" id="projectSearch" placeholder="과제명 또는 발주처 검색...">
     </div>
@@ -1154,7 +1113,7 @@
     <p class="section-kicker">RESEARCH TEAM</p>
     <h2 class="section-heading">People</h2>
     <p class="section-desc">
-      기존 <strong>www.bigdata.re.kr</strong>의 아바타 이미지를 그대로 연결해 구성한 연구진 목록입니다.
+      차세대융합기술연구원 데이터사이언스랩 연구진입니다.
     </p>
 
     <div class="people-grid" id="memberGrid"></div>
@@ -1174,27 +1133,18 @@
         <p class="section-desc" style="font-size: 16px; max-width: 44ch;">
           An open opportunity: to explore, to collaborate, and to challenge yourself with creative and accomplished people.
         </p>
-        <div class="hero-actions" style="margin-top: 24px;">
-          <a class="section-action" style="margin-top: 0;" href="https://www.bigdata.re.kr">기존 사이트 보기 ↗</a>
-        </div>
       </div>
 
       <div class="contact-box">
         <div class="contact-item">
           <div class="contact-label">ADDRESS</div>
-          <div class="contact-value">(16229) A1507, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</div>
+          <div class="contact-value">(16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</div>
         </div>
         <div class="contact-item">
           <div class="contact-label">INSTITUTION</div>
           <div class="contact-value">
-            <img class="aict-logo-contact" src="aict-logo.png" alt="차세대융합기술연구원 (AICT)">
+            <img class="aict-logo-contact" src="assets/brand/aict-logo.png" alt="차세대융합기술연구원 (AICT)">
             차세대융합기술연구원 (AICT) 데이터사이언스랩
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-label">LEGACY SITE</div>
-          <div class="contact-value">
-            <a class="footer-link" style="color: var(--ink);" href="https://www.bigdata.re.kr">www.bigdata.re.kr ↗</a>
           </div>
         </div>
       </div>
@@ -1206,70 +1156,24 @@
   <div class="footer-inner">
     <div>
       <div class="footer-ci-badge">
-        <img src="aict-logo.png" alt="차세대융합기술연구원 (AICT)">
+        <img src="assets/brand/aict-logo.png" alt="차세대융합기술연구원 (AICT)">
       </div>
       <div class="footer-brand">Data Science Laboratory</div>
-      (16229) A1507, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea<br>
+      (16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea<br>
       © 2026 Data Science Laboratory · Advanced Institute of Convergence Technology
-    </div>
-    <div>
-      Design inspired by <a class="footer-link" href="https://ajouaigroup.github.io/">AAIG (Ajou AI Group)</a><br>
-      Archive migrated from www.bigdata.re.kr
     </div>
   </div>
 </footer>
 
 <script src="config.js"></script>
 <script>
-  const FALLBACK_NEWS = [
-    { date: "2026-12", category: "RENEWAL DRAFT", title: "DSLab 새 홈페이지 리뉴얼 초안", summary: "www.bigdata.re.kr의 과제 15건·구성원 12명 자료를 바탕으로 구성했습니다.", image: "news-data.png", link: "" },
-    { date: "2023-12", category: "KSC 2023", title: "카메라와 레이다를 이용한 요양병원 내의 낙상 감지 시스템 개발", summary: "김예빈, 이정현, 송규원 · 한국정보과학회 학술발표논문집", image: "news-edge.png", link: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705068" },
-    { date: "2022-05", category: "한국차세대컴퓨팅학회", title: "명세와 BCE 패턴을 활용한 컨테이너 기반 마이크로서비스 배포 기법", summary: "송규원, 정진호, 정수민, 박준석, 염근혁 · 춘계학술대회", image: "news-data.png", link: "" },
-    { date: "2020-12", category: "KSC 2020", title: "학술논문의 메타데이터 분석을 통한 연구자 관계성 분석", summary: "임윤정, 송규원, 박혜원, 조민상, 박병현, 정현준 · 학술 인적 네트워크 연구", image: "news-edge.png", link: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10529552" }
-  ];
-
-  const FALLBACK_PROJECTS = [
-    { title: "센서 및 IT 기술 융합을 통한 오인사격 방지 시스템 개발", period: "2023.05 ~ 2024.07", funding: "행정안전부", status: "Ongoing" },
-    { title: "라이다 기반 중장거리 산불 조기 감시 기술개발", period: "2023.04 ~ 2026.12", funding: "행정안전부", status: "Ongoing" },
-    { title: "산업현장 및 공공시설 내 공기질 향상을 위한 자율주행 기반 스마트 공기정화장치 및 안전관제 서비스 플랫폼 개발", period: "2022.12 ~ 2025.11", funding: "산업통상자원부", status: "Ongoing" },
-    { title: "XR 전방산업 선도형 핵심 광학 부품·모듈 시험제작 서비스 지원", period: "2022.05 ~ 2026.12", funding: "산업통상자원부", status: "Ongoing" },
-    { title: "시뮬레이션 평가기술개발", period: "2022.04 ~ 2025.12", funding: "해양수산부", status: "Ongoing" },
-    { title: "항만인프라 재해 및 노후화 관리기술 개발", period: "2021.04 ~ 2025.12", funding: "해양수산부", status: "Ongoing" },
-    { title: "엣지연계 도심형 자율주행 서비스 검증을 위한 테스트 시나리오 생성 및 멀티에이전트 기반 시뮬레이션 SW기술개발", period: "2021.04 ~ 2025.12", funding: "과학기술정보통신부", status: "Ongoing" },
-    { title: "스마트 팩토리 모니터링 시스템", period: "2021.04 ~ 2022.03", funding: "MSTECH", status: "Finished" },
-    { title: "공동주택용 실시간 수돗물 위험요소 진단 시스템 개발", period: "2020.12 ~ 2022.11", funding: "중소벤처기업부", status: "Finished" },
-    { title: "지역 사회재난 안전도 진단 지능형 플랫폼 개발", period: "2020.11 ~ 2022.07", funding: "행정안전부", status: "Finished" },
-    { title: "비대면 학술행사·컨퍼런스 전주기 운영 SW 플랫폼 기술개발", period: "2020.07 ~ 2021.12", funding: "과학기술정보통신부", status: "Finished" },
-    { title: "스마트 에이징을 위한 엣지 컴퓨팅-인공지능기반 일상생활수행능력 평가 기술 개발", period: "2020.06 ~ 2023.02", funding: "과학기술정보통신부", status: "Finished" },
-    { title: "ICT기반 지능형 이동지원 서비스 모델 디자인 및 시나리오 구축", period: "2020.04 ~ 2020.12", funding: "보건복지부", status: "Finished" },
-    { title: "압력센서를 이용한 잭서포트 작용 하중 모니터링 기법 개발", period: "2019.11 ~ 2021.05", funding: "과기부/행정안전부", status: "Finished" },
-    { title: "해양생태계 교란생물과 유해해양생물의 관리기술개발", period: "2019.09 ~ 2022.02", funding: "해양수산부", status: "Finished" }
-  ];
-
-  const FALLBACK_PEOPLE = [
-    { name: "Gyuwon", role: "Principal Investigator", since: "Since 2019", img: "avatars/gyuwon.png" },
-    { name: "Seryeun", role: "Researcher", since: "Since 2020", img: "avatars/seryeun.png" },
-    { name: "Yunjeong", role: "Researcher", since: "Since 2021", img: "avatars/yunjeong.png" },
-    { name: "Jung Hyun", role: "Researcher", since: "Since 2021", img: "avatars/junghyun.png" },
-    { name: "Jiwoo", role: "Researcher", since: "Since 2024", img: "avatars/jiwoo.png" },
-    { name: "Dasom", role: "Researcher", since: "Since 2024", img: "avatars/dasom.png" },
-    { name: "Kwanhoon", role: "Researcher", since: "Since 2024", img: "avatars/kwanhoon.png" }
-  ];
-
-  const FALLBACK_ALUMNI = [
-    { name: "Jaewoon", role: "Researcher", since: "2019-12 ~ 2020-02", img: "avatars/jaewoon.png" },
-    { name: "Byunghyun", role: "Researcher", since: "2020-09 ~ 2021-02", img: "avatars/byunghyun.png" },
-    { name: "Hyewon", role: "Researcher", since: "2020-10 ~ 2020-12", img: "avatars/hyewon.png" },
-    { name: "Hyunjun", role: "Researcher", since: "2020-03 ~ 2021-05", img: "avatars/hyunjun.png" },
-    { name: "Jinung", role: "Researcher", since: "2021-01 ~ 2021-06", img: "avatars/jinung.png" }
-  ];
-
   let STATE = {
-    news: FALLBACK_NEWS,
-    projects: FALLBACK_PROJECTS,
-    people: FALLBACK_PEOPLE,
-    alumni: FALLBACK_ALUMNI
+    news: [],
+    projects: [],
+    people: [],
+    alumni: []
   };
+  let LOAD_MESSAGE = "데이터를 불러오는 중입니다...";
 
   function esc(str) {
     return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
@@ -1309,10 +1213,15 @@
   }
 
   function renderNews() {
-    document.getElementById("newsCarousel").innerHTML = STATE.news.map(n => {
+    const el = document.getElementById("newsCarousel");
+    if (!STATE.news.length) {
+      el.innerHTML = `<div style="padding: 24px 6px; color: var(--muted); font-size: 14px;">${esc(LOAD_MESSAGE || "등록된 소식이 없습니다.")}</div>`;
+      return;
+    }
+    el.innerHTML = STATE.news.map(n => {
       const tag = n.link ? "a" : "article";
       const attrs = n.link ? `href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"` : "";
-      const img = n.image || "news-data.png";
+      const img = n.image || "assets/news/news-data.png";
       return `
         <${tag} class="news-card" ${attrs}>
           <img src="${esc(img)}" alt="${esc(n.title)}">
@@ -1327,6 +1236,14 @@
   }
 
   function renderStats() {
+    if (!STATE.projects.length && !STATE.people.length && LOAD_MESSAGE) {
+      document.getElementById("statTotal").textContent = "—";
+      document.getElementById("chipAll").textContent = "All";
+      document.getElementById("chipOngoing").textContent = "Ongoing";
+      document.getElementById("chipFinished").textContent = "Finished";
+      document.getElementById("statGrid").innerHTML = "";
+      return;
+    }
     const total = STATE.projects.length;
     const ongoing = STATE.projects.filter(p => (p.status || "").toLowerCase() === "ongoing").length;
     const finished = STATE.projects.filter(p => (p.status || "").toLowerCase() === "finished").length;
@@ -1371,6 +1288,10 @@
       return okStatus && okQuery;
     });
     const projectList = document.getElementById("projectList");
+    if (!STATE.projects.length && LOAD_MESSAGE) {
+      projectList.innerHTML = `<div style="padding: 28px 6px; color: var(--muted); font-size: 14px;">${esc(LOAD_MESSAGE)}</div>`;
+      return;
+    }
     if (!filtered.length) {
       projectList.innerHTML = '<div style="padding: 28px 6px; color: var(--muted); font-size: 14px;">조건에 맞는 과제가 없습니다.</div>';
       return;
@@ -1389,18 +1310,24 @@
   }
 
   function renderPeople() {
-    document.getElementById("memberGrid").innerHTML = STATE.people.map(m => `
-      <article class="person-card">
-        <img class="person-avatar" src="${esc(m.img || 'dslab.png')}" alt="${esc(m.name)}">
-        <div class="person-role">${esc(m.role)}</div>
-        <div class="person-name">${esc(m.name)}</div>
-        <div class="person-since">${esc(m.since)}</div>
-      </article>
-    `).join("");
+    const memberGrid = document.getElementById("memberGrid");
+    if (!STATE.people.length && LOAD_MESSAGE) {
+      memberGrid.innerHTML = `<div style="padding: 20px 6px; color: var(--muted); font-size: 14px;">${esc(LOAD_MESSAGE)}</div>`;
+    } else {
+      memberGrid.innerHTML = STATE.people.map(m => `
+        <article class="person-card">
+          <img class="person-avatar" src="${esc(m.img || 'assets/brand/dslab.png')}" alt="${esc(m.name)}">
+          <div class="person-role">${esc(m.role)}</div>
+          <div class="person-name">${esc(m.name)}</div>
+          <div class="person-since">${esc(m.since)}</div>
+        </article>
+      `).join("");
+    }
 
-    document.getElementById("alumniGrid").innerHTML = STATE.alumni.map(m => `
+    const alumniGrid = document.getElementById("alumniGrid");
+    alumniGrid.innerHTML = STATE.alumni.map(m => `
       <article class="alumni-card">
-        <img class="person-avatar" src="${esc(m.img || 'dslab.png')}" alt="${esc(m.name)}">
+        <img class="person-avatar" src="${esc(m.img || 'assets/brand/dslab.png')}" alt="${esc(m.name)}">
         <div class="person-name">${esc(m.name)}</div>
         <div class="person-since">${esc(m.since)}</div>
       </article>
@@ -1420,10 +1347,58 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Respect Data Saver mode: show poster image only
+  // Cross-browser responsive hero video loader (MP4/H.264 primary, no broken <source media>)
   const heroVideo = document.getElementById("heroVideo");
-  if (heroVideo && navigator.connection && navigator.connection.saveData) {
-    heroVideo.remove();
+  const heroVideoToggle = document.getElementById("heroVideoToggle");
+  if (heroVideo) {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const isTablet = !isMobile && window.matchMedia("(max-width: 1199px)").matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+
+    if (saveData) {
+      heroVideo.remove();
+      if (heroVideoToggle) heroVideoToggle.remove();
+    } else {
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.playsInline = true;
+      heroVideo.loop = true;
+
+      const posterSrc = isMobile ? "assets/hero/poster-mobile.jpg" : "assets/hero/poster-desktop.jpg";
+      const videoSrc = isMobile
+        ? "assets/hero/hero-mobile.mp4"
+        : isTablet
+          ? "assets/hero/hero-tablet.mp4"
+          : "assets/hero/hero-desktop.mp4";
+
+      heroVideo.setAttribute("poster", posterSrc);
+      const sourceEl = heroVideo.querySelector("source");
+      if (sourceEl && sourceEl.getAttribute("src") !== videoSrc) {
+        sourceEl.setAttribute("src", videoSrc);
+        heroVideo.load();
+      }
+
+      const tryPlay = () => {
+        const p = heroVideo.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      };
+      tryPlay();
+      heroVideo.addEventListener("canplay", tryPlay, { once: true });
+
+      if (heroVideoToggle) {
+        heroVideoToggle.addEventListener("click", () => {
+          if (heroVideo.paused) {
+            heroVideo.play().catch(() => {});
+            heroVideoToggle.textContent = "❚❚ 일시정지";
+            heroVideoToggle.setAttribute("aria-label", "배경 영상 일시정지");
+          } else {
+            heroVideo.pause();
+            heroVideoToggle.textContent = "▶ 재생";
+            heroVideoToggle.setAttribute("aria-label", "배경 영상 재생");
+          }
+        });
+      }
+    }
   }
 
   document.querySelectorAll(".chip[data-status]").forEach(btn => {
@@ -1457,7 +1432,11 @@
   // Live Google Sheets sync (when config.js has SHEET_ID)
   (async () => {
     const cfg = window.DSLAB_CONFIG || {};
-    if (!cfg.SHEET_ID) return;
+    if (!cfg.SHEET_ID) {
+      LOAD_MESSAGE = "config.js에 Google Sheets ID를 입력해 주세요.";
+      renderAll();
+      return;
+    }
     try {
       const [news, projects, people, alumni] = await Promise.all([
         fetchSheetTab(cfg.SHEET_ID, cfg.TABS.news),
@@ -1465,13 +1444,16 @@
         fetchSheetTab(cfg.SHEET_ID, cfg.TABS.people),
         fetchSheetTab(cfg.SHEET_ID, cfg.TABS.alumni)
       ]);
-      if (news.length) STATE.news = news;
-      if (projects.length) STATE.projects = projects;
-      if (people.length) STATE.people = people;
-      if (alumni.length) STATE.alumni = alumni;
+      STATE.news = news;
+      STATE.projects = projects;
+      STATE.people = people;
+      STATE.alumni = alumni;
+      LOAD_MESSAGE = "";
       renderAll();
     } catch (e) {
-      console.warn("Google Sheets sync skipped, using built-in data:", e);
+      console.warn("Google Sheets sync failed:", e);
+      LOAD_MESSAGE = "구글 시트 데이터를 불러오지 못했습니다. 공유 설정(링크가 있는 모든 사용자 · 뷰어)을 확인해 주세요.";
+      renderAll();
     }
   })();
 </script>
