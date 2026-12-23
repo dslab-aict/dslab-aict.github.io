@@ -129,6 +129,30 @@
     }
     .nav a.active::after,
     .nav a:hover::after { transform: scaleX(1); }
+    .nav a.nav-join {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-weight: 700;
+      opacity: 1;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .nav a.nav-join::after { display: none; }
+    .nav a.nav-join:hover {
+      background: #3a7466;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+      opacity: 1;
+    }
+    .topbar.scrolled .nav a.nav-join {
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(45, 90, 79, 0.22);
+    }
 
     /* Mobile Hamburger & Drawer */
     .menu-toggle {
@@ -175,6 +199,17 @@
     }
     .mobile-menu a:last-child { border-bottom: none; }
     .mobile-menu a.active { opacity: 1; font-weight: 700; }
+    .mobile-menu a.mobile-join {
+      margin-top: 10px;
+      padding: 12px 14px;
+      text-align: center;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      opacity: 1;
+      border-bottom: none;
+    }
 
     /* Hero */
     .hero {
@@ -289,6 +324,16 @@
       background: var(--ink);
       color: #ffffff;
       border-color: var(--ink);
+    }
+    .btn-join {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    }
+    .btn-join:hover {
+      background: #3a7466;
+      border-color: #3a7466;
     }
 
     .area-grid {
@@ -1211,6 +1256,57 @@
       color: #ffffff;
       border-color: var(--ink);
     }
+    .recruit-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 26px;
+      padding: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #111318 0%, #1d2f2b 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .recruit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(17, 19, 24, 0.22);
+    }
+    .recruit-badge {
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .recruit-title {
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .recruit-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .recruit-cta {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 8px 14px;
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
     /* Footer */
     footer {
       background: var(--dark);
@@ -1265,6 +1361,9 @@
     }
 
     /* Responsive */
+    @media (max-width: 1060px) {
+      .nav { gap: 14px; font-size: 13px; }
+    }
     @media (max-width: 980px) {
       .hero-inner,
       .split-layout,
@@ -1325,6 +1424,7 @@
         <a href="#projects">Projects</a>
         <a href="#people">People</a>
         <a href="#contact">Contact</a>
+        <a href="join.html" class="nav-join">We're Hiring ↗</a>
       </nav>
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1339,6 +1439,7 @@
     <a href="#projects">Projects</a>
     <a href="#people">People</a>
     <a href="#contact">Contact</a>
+    <a href="join.html" class="mobile-join">We're Hiring · 지원 안내 (KR) ↗</a>
   </nav>
 
   <!-- Hero -->
@@ -1357,6 +1458,7 @@
         <div class="hero-actions">
           <a href="#outputs" class="btn btn-light">Research Outputs ↗</a>
           <a href="#projects" class="btn">R&amp;D Projects</a>
+          <a href="join.html" class="btn btn-join">Join Us (KR) ↗</a>
         </div>
       </div>
 
@@ -1604,6 +1706,12 @@
         <p class="section-desc">
           We welcome collaborations with academia, industry, and public institutions, as well as passionate researchers eager to tackle real-world AI challenges.
         </p>
+        <a class="recruit-card" href="join.html" aria-label="Open Positions · 지원 안내 (KR) — Korean recruiting page">
+          <span class="recruit-badge">We're Hiring · KR</span>
+          <span class="recruit-title">Undergraduate Interns &amp;<br>Post-doc. Positions Open</span>
+          <span class="recruit-desc">Now recruiting undergraduate interns (3rd–4th year) and Ph.D. / Post-doc. researchers. See the full Korean guide for open positions, benefits, and how to apply.</span>
+          <span class="recruit-cta">Open Positions · 지원 안내 (KR) ↗</span>
+        </a>
       </div>
       <div class="contact-info">
         <div class="contact-item">
