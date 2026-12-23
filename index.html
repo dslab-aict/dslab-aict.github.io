@@ -1,1461 +1,1803 @@
-<!doctype html>
-<html lang="ko" data-wide>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>차세대융합기술연구원 데이터사이언스랩</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&family=Hahmlet:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  /*
-    Look exploration (three directions):
-    1. AICT glass-and-limestone academic campus portal (pale sky, warm stone #dcd9ce, editorial ivory #f6f5f1, crisp serif display, frosted-glass research tiles over building facade) -> chosen, directly mirrors https://ajouaigroup.github.io/ as requested.
-    2. Dark terminal telemetry dashboard (black, cyan gridlines) -> rejected, clashes with AAIG editorial feel.
-    3. Print lab monograph booklet (sepia, textured paper) -> rejected, loses AAIG's crisp architectural hero and frosted tiles.
-  */
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Science LAB · AICT</title>
+  <meta name="description" content="Data Science Laboratory at the Advanced Institute of Convergence Technology (AICT). Multimodal & Generative AI, Autonomous Mobility & UX, Safety & Anomaly Detection, and Inclusive AI.">
+  <style>
+    :root {
+      --ivory: #f6f5f1;
+      --stone: #dcd9ce;
+      --ink: #111318;
+      --muted: #5a6069;
+      --line: rgba(17, 19, 24, 0.14);
+      --line-strong: rgba(17, 19, 24, 0.28);
+      --dark: #0f1116;
+      --dark-soft: #1a1e26;
+      --glass-dark: rgba(15, 19, 28, 0.62);
+      --glass-dark-hover: rgba(15, 19, 28, 0.78);
+      --accent: #2d5a4f;
+      --accent-soft: rgba(45, 90, 79, 0.1);
+      --serif: "Times New Roman", "Georgia", "AppleMyungjo", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --max: 1220px;
+    }
 
-  :root {
-    --ivory: #f6f5f1;
-    --stone: #dcd9ce;
-    --stone-line: #b9b5a6;
-    --ink: #111318;
-    --ink-2: #383c45;
-    --muted: #62666e;
-    --hairline: rgba(17, 19, 24, 0.14);
-    --hairline-strong: rgba(17, 19, 24, 0.72);
-    --glass-bg: rgba(244, 243, 239, 0.56);
-    --glass-bg-hover: rgba(255, 255, 255, 0.78);
-    --glass-border: rgba(255, 255, 255, 0.62);
-    --accent: #1d4ed8;
-    --ongoing-bg: #111318;
-    --ongoing-fg: #f6f5f1;
-    --font-serif: "Bodoni Moda", "Hahmlet", "Times New Roman", Georgia, serif;
-    --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-    --maxw: 1280px;
-  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--ivory);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+      transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar.scrolled {
+      background: rgba(246, 245, 241, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink);
+      border-bottom-color: var(--line);
+    }
+    .topbar-inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      background: transparent;
+      flex-shrink: 0;
+      transition: filter 0.25s ease;
+    }
+    .topbar.scrolled .brand img {
+      filter: brightness(0.76) contrast(1.22) saturate(1.18);
+    }
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
+    }
 
-  html {
-    scroll-behavior: smooth;
-    background: var(--ivory);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-  }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav a {
+      position: relative;
+      padding: 6px 0;
+      opacity: 0.82;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav a:hover,
+    .nav a.active { opacity: 1; }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .nav a.active::after,
+    .nav a:hover::after { transform: scaleX(1); }
 
-  body {
-    margin: 0;
-    background: var(--ivory);
-    color: var(--ink);
-    overflow-x: hidden;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button {
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-  }
-
-  /* ── Top Navigation (transparent white over dark hero, frosted ivory on scroll) ── */
-  .topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 40;
-    padding-top: env(safe-area-inset-top);
-    transition: background-color 0.24s ease, border-color 0.24s ease, backdrop-filter 0.24s ease;
-    border-bottom: 1px solid transparent;
-    background: linear-gradient(180deg, rgba(7, 16, 31, 0.56) 0%, rgba(7, 16, 31, 0) 100%);
-  }
-
-  .topbar.scrolled {
-    background: rgba(246, 245, 241, 0.90);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom-color: var(--hairline);
-  }
-
-  .topbar-inner {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 12px clamp(16px, 3vw, 40px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-width: 0;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    min-height: 44px;
-  }
-
-  .brand img {
-    width: 34px;
-    height: 34px;
-    object-fit: contain;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    filter: drop-shadow(0 1px 2px rgba(7, 16, 31, 0.28));
-  }
-
-  .topbar.scrolled .brand img {
-    filter: drop-shadow(0 1px 1px rgba(17, 19, 24, 0.14));
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.08;
-  }
-
-  .brand-title {
-    font-family: var(--font-serif);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    transition: color 0.24s ease;
-  }
-
-  .brand-sub {
-    font-size: 10px;
-    letter-spacing: 0.04em;
-    color: rgba(246, 245, 241, 0.80);
-    font-weight: 500;
-    transition: color 0.24s ease;
-  }
-
-  .topbar.scrolled .brand-title {
-    color: var(--ink);
-  }
-
-  .topbar.scrolled .brand-sub {
-    color: var(--ink-2);
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: clamp(12px, 2vw, 24px);
-    overflow-x: auto;
-    scrollbar-width: none;
-    min-width: 0;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-links a {
-    font-size: 14px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.90);
-    white-space: nowrap;
-    padding: 10px 2px;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    border-bottom: 1.5px solid transparent;
-    transition: border-color 0.18s ease, color 0.24s ease;
-  }
-
-  .nav-links a:hover,
-  .nav-links a.active {
-    color: #ffffff;
-    border-bottom-color: #ffffff;
-  }
-
-  .topbar.scrolled .nav-links a {
-    color: var(--ink);
-  }
-
-  .topbar.scrolled .nav-links a:hover,
-  .topbar.scrolled .nav-links a.active {
-    color: var(--ink);
-    border-bottom-color: var(--ink);
-  }
-
-  /* ── Hero Section (Nighttime AICT video + white serif + dark frosted glass grid) ── */
-  .hero {
-    position: relative;
-    min-height: 100svh;
-    min-height: max(680px, 92vh);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    overflow: hidden;
-    background: #07101f url("assets/hero/poster-desktop.webp") center/cover no-repeat;
-  }
-
-  .hero video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    pointer-events: none;
-  }
-
-  @media (max-width: 767px) {
+    /* Hero */
     .hero {
-      background-image: url("assets/hero/poster-mobile.webp");
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background-color: #0b0e14;
+      background-image: url("assets/hero/poster-desktop.webp");
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      padding: 120px 28px 72px;
     }
-  }
-
-  .hero-video-toggle {
-    position: absolute;
-    right: clamp(14px, 2.4vw, 28px);
-    bottom: clamp(12px, 2vw, 22px);
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    background: rgba(7, 16, 31, 0.50);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: rgba(255, 255, 255, 0.90);
-    font-size: 11.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
-  }
-
-  .hero-video-toggle:hover {
-    background: rgba(7, 16, 31, 0.78);
-    border-color: rgba(255, 255, 255, 0.68);
-  }
-
-  .hero-scrim {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(96deg, rgba(7, 16, 31, 0.80) 0%, rgba(7, 16, 31, 0.54) 42%, rgba(7, 16, 31, 0.26) 76%, rgba(7, 16, 31, 0.42) 100%),
-      linear-gradient(180deg, rgba(7, 16, 31, 0.48) 0%, rgba(7, 16, 31, 0.08) 28%, rgba(7, 16, 31, 0.22) 72%, rgba(7, 16, 31, 0.68) 100%);
-    pointer-events: none;
-  }
-
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: clamp(92px, 12vh, 130px) clamp(16px, 3vw, 40px) clamp(28px, 5vh, 52px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: end;
-  }
-
-  .hero-copy {
-    min-width: 0;
-  }
-
-  .hero-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(44px, 6.2vw, 82px);
-    font-weight: 700;
-    line-height: 0.96;
-    letter-spacing: -0.028em;
-    color: #ffffff;
-    text-shadow: 0 4px 28px rgba(7, 16, 31, 0.45);
-  }
-
-  .hero-title span {
-    display: block;
-  }
-
-  .hero-affil {
-    margin: 18px 0 0;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: rgba(246, 245, 241, 0.86);
-  }
-
-  .hero-lead {
-    margin: 12px 0 0;
-    max-width: 34ch;
-    font-size: 15px;
-    line-height: 1.55;
-    color: rgba(246, 245, 241, 0.88);
-  }
-
-  .hero-actions {
-    margin-top: 22px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0 18px;
-    border: 1px solid rgba(255, 255, 255, 0.48);
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    font-size: 13px;
-    font-weight: 600;
-    color: #ffffff;
-    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-  }
-
-  .btn-outline:hover {
-    background: #ffffff;
-    color: #0b1220;
-    border-color: #ffffff;
-  }
-
-  /* 2x2 Frosted Glass Research Grid (dark translucent over night facade) */
-  .pillar-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .pillar-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 172px;
-    padding: 18px 18px 16px;
-    border-radius: 8px;
-    background: rgba(11, 20, 36, 0.56);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .pillar-card:hover {
-    transform: translateY(-2px);
-    background: rgba(17, 30, 52, 0.78);
-    border-color: rgba(255, 255, 255, 0.58);
-  }
-
-  .pillar-code {
-    font-family: var(--font-serif);
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #ffffff;
-    line-height: 1;
-  }
-
-  .pillar-label {
-    margin: 10px 0 4px;
-    font-size: 11px;
-    font-weight: 600;
-    color: rgba(226, 232, 240, 0.76);
-    letter-spacing: 0.02em;
-  }
-
-  .pillar-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.24;
-    color: #ffffff;
-  }
-
-  .pillar-tags {
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: 12.5px;
-    line-height: 1.42;
-    color: rgba(226, 232, 240, 0.86);
-  }
-
-  /* ── Shared Section Shell ── */
-  .section {
-    padding: clamp(48px, 7vw, 88px) clamp(16px, 3vw, 40px);
-  }
-
-  .section.ivory {
-    background: var(--ivory);
-  }
-
-  .section.stone {
-    background: var(--stone);
-  }
-
-  .section-inner {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    min-width: 0;
-  }
-
-  .editorial-split {
-    display: grid;
-    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    align-items: start;
-  }
-
-  .section-kicker {
-    margin: 0 0 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-  }
-
-  .section-heading {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: clamp(34px, 4.4vw, 56px);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-  }
-
-  .section-desc {
-    margin: 14px 0 0;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-
-  .section-action {
-    margin-top: 20px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0 18px;
-    border: 1px solid var(--hairline-strong);
-    background: transparent;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    transition: background-color 0.18s ease, color 0.18s ease;
-  }
-
-  .section-action:hover {
-    background: var(--ink);
-    color: var(--ivory);
-  }
-
-  /* ── News / Publications Carousel (AAIG dark photo-backed cards) ── */
-  .carousel-wrap {
-    position: relative;
-    min-width: 0;
-  }
-
-  .carousel {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(280px, 340px);
-    gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .news-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: 300px;
-    padding: 24px 22px;
-    border-radius: 4px;
-    overflow: hidden;
-    background: #1a1e24;
-    color: #ffffff;
-    scroll-snap-align: start;
-    transition: transform 0.2s ease;
-  }
-
-  .news-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .news-card img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.52;
-  }
-
-  .news-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(14, 17, 22, 0.22) 0%, rgba(14, 17, 22, 0.88) 76%);
-  }
-
-  .news-card-body {
-    position: relative;
-    z-index: 2;
-  }
-
-  .news-meta {
-    margin: 0 0 10px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: rgba(255, 255, 255, 0.80);
-  }
-
-  .news-title {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.28;
-    color: #ffffff;
-  }
-
-  .news-foot {
-    margin: 12px 0 0;
-    font-size: 12.5px;
-    line-height: 1.48;
-    color: rgba(255, 255, 255, 0.78);
-  }
-
-  /* ── Highlight Stat Grid (AAIG warm stone section) ── */
-  .stat-area {
-    min-width: 0;
-  }
-
-  .stat-big {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .stat-num {
-    font-family: var(--font-serif);
-    font-size: clamp(64px, 8vw, 96px);
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    color: var(--ink);
-  }
-
-  .stat-unit {
-    font-size: 16px;
-    color: var(--ink-2);
-  }
-
-  .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--stone-line);
-    border-left: 1px solid var(--stone-line);
-  }
-
-  .stat-cell {
-    padding: 18px 18px 20px;
-    border-right: 1px solid var(--stone-line);
-    border-bottom: 1px solid var(--stone-line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: transparent;
-  }
-
-  .stat-cell.lead {
-    border-top: 2px solid var(--ink);
-    margin-top: -1px;
-  }
-
-  .stat-label {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .stat-val {
-    font-family: var(--font-serif);
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--ink);
-  }
-
-  .legacy-note {
-    margin-top: 16px;
-    font-size: 12.5px;
-    color: var(--ink-2);
-    line-height: 1.5;
-  }
-
-  /* ── Projects Archive ── */
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 28px 0 18px;
-  }
-
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .chip {
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--hairline-strong);
-    background: transparent;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    transition: background-color 0.16s ease, color 0.16s ease;
-  }
-
-  .chip.active {
-    background: var(--ink);
-    color: var(--ivory);
-  }
-
-  .search-input {
-    min-height: 44px;
-    min-width: 220px;
-    flex: 1;
-    max-width: 320px;
-    padding: 0 14px;
-    border: 1px solid var(--hairline);
-    background: #ffffff;
-    font: inherit;
-    font-size: 14px;
-    color: var(--ink);
-  }
-
-  .search-input:focus {
-    outline: 2px solid rgba(17, 19, 24, 0.25);
-    border-color: var(--ink);
-  }
-
-  .project-list {
-    border-top: 1px solid var(--hairline-strong);
-  }
-
-  .project-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 150px 130px 92px;
-    gap: 14px;
-    align-items: center;
-    padding: 16px 6px;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .project-title {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.45;
-    color: var(--ink);
-  }
-
-  .project-meta-cell {
-    font-size: 13px;
-    color: var(--ink-2);
-    white-space: nowrap;
-  }
-
-  .status-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px 10px;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    border: 1px solid var(--ink);
-    justify-self: end;
-    white-space: nowrap;
-  }
-
-  .status-badge.ongoing {
-    background: var(--ongoing-bg);
-    color: var(--ongoing-fg);
-  }
-
-  .status-badge.finished {
-    background: transparent;
-    color: var(--ink-2);
-    border-color: var(--hairline);
-  }
-
-  /* ── People Grid ── */
-  .people-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-    gap: 16px;
-    margin-top: 28px;
-  }
-
-  .person-card {
-    background: rgba(246, 245, 241, 0.72);
-    border: 1px solid var(--stone-line);
-    padding: 18px 14px 16px;
-    text-align: center;
-  }
-
-  .person-avatar {
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: var(--ivory);
-    border: 1px solid var(--hairline);
-    display: block;
-    margin: 0 auto 12px;
-  }
-
-  .person-role {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  .person-name {
-    margin: 4px 0 2px;
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .person-since {
-    font-size: 12px;
-    color: var(--ink-2);
-  }
-
-  .sub-heading {
-    margin: 40px 0 0;
-    padding-top: 24px;
-    border-top: 1px solid var(--stone-line);
-    font-family: var(--font-serif);
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .alumni-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
-    margin-top: 16px;
-  }
-
-  .alumni-card {
-    padding: 14px 10px;
-    border: 1px solid var(--stone-line);
-    background: rgba(246, 245, 241, 0.42);
-    text-align: center;
-  }
-
-  .alumni-card .person-avatar {
-    width: 58px;
-    height: 58px;
-    filter: grayscale(25%);
-    margin-bottom: 8px;
-  }
-
-  .alumni-card .person-name {
-    font-size: 16px;
-  }
-
-  /* ── Position / Contact ── */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: clamp(20px, 4vw, 48px);
-    align-items: start;
-  }
-
-  .contact-box {
-    border-top: 2px solid var(--ink);
-    padding-top: 18px;
-  }
-
-  .contact-item {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .contact-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    margin-bottom: 4px;
-  }
-
-  .contact-value {
-    font-size: 14.5px;
-    line-height: 1.5;
-    color: var(--ink);
-  }
-
-  .copy-feedback {
-    font-size: 12px;
-    color: var(--accent);
-    margin-left: 8px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .copy-feedback.show {
-    opacity: 1;
-  }
-
-  .aict-logo-contact {
-    display: block;
-    height: 28px;
-    width: auto;
-    margin-bottom: 8px;
-    object-fit: contain;
-  }
-
-  .footer-ci-badge {
-    display: inline-flex;
-    align-items: center;
-    background: #ffffff;
-    border-radius: 6px;
-    padding: 7px 12px;
-    margin-bottom: 12px;
-  }
-
-  .footer-ci-badge img {
-    display: block;
-    height: 24px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  /* ── Footer ── */
-  footer {
-    background: #14161a;
-    color: rgba(246, 245, 241, 0.78);
-    padding: 36px clamp(16px, 3vw, 40px) calc(36px + env(safe-area-inset-bottom));
-    font-size: 13px;
-    line-height: 1.65;
-  }
-
-  .footer-inner {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .footer-brand {
-    font-family: var(--font-serif);
-    font-size: 20px;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 6px;
-  }
-
-  .footer-link {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    color: rgba(246, 245, 241, 0.9);
-  }
-
-  /* ── Responsive ── */
-  @media (max-width: 960px) {
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .hero video.is-ready { opacity: 1; }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(8, 11, 18, 0.56) 0%, rgba(8, 11, 18, 0.30) 42%, rgba(8, 11, 18, 0.78) 100%),
+        linear-gradient(90deg, rgba(8, 11, 18, 0.66) 0%, rgba(8, 11, 18, 0.24) 55%, rgba(8, 11, 18, 0.44) 100%);
+      pointer-events: none;
+    }
     .hero-inner {
-      grid-template-columns: 1fr;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: end;
+    }
+    .hero-eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.80);
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(46px, 6.2vw, 84px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.38);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 470px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      background: rgba(15, 19, 28, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .btn-light {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #ffffff;
+    }
+    .btn-light:hover {
+      background: #eceae2;
+      border-color: #eceae2;
+    }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: none;
+    }
+    .btn-outline-dark:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .area-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 168px;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--glass-dark);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+    }
+    .area-card:hover {
+      background: var(--glass-dark-hover);
+      border-color: rgba(255, 255, 255, 0.42);
+      transform: translateY(-2px);
+    }
+    .area-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .area-code {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .area-index {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .area-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 7px;
+    }
+    .area-desc {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-video-toggle {
+      position: absolute;
+      right: 24px;
+      bottom: 20px;
+      z-index: 3;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(12, 16, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-video-toggle:hover {
+      background: rgba(12, 16, 24, 0.8);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Sections */
+    section { padding: 88px 28px; }
+    .bg-ivory { background: var(--ivory); }
+    .bg-stone { background: var(--stone); }
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    /* News & Highlights */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 48px;
       align-items: start;
-      padding-top: 96px;
+    }
+    .split-side .btn { margin-top: 22px; }
+    .carousel-wrap {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scroll-snap-type: x proximity;
+    }
+    .carousel-wrap::-webkit-scrollbar { height: 7px; }
+    .carousel-wrap::-webkit-scrollbar-track { background: rgba(17, 19, 24, 0.08); border-radius: 999px; }
+    .carousel-wrap::-webkit-scrollbar-thumb { background: rgba(17, 19, 24, 0.32); border-radius: 999px; }
+
+    .news-card {
+      flex: 0 0 286px;
+      min-height: 312px;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #141820;
+      color: #ffffff;
+      border: 1px solid rgba(17, 19, 24, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(17, 19, 24, 0.16);
+    }
+    .news-card.tone-journal { background: linear-gradient(145deg, #162336 0%, #0d131d 100%); }
+    .news-card.tone-award { background: linear-gradient(145deg, #352716 0%, #15120e 100%); }
+    .news-card.tone-patent { background: linear-gradient(145deg, #152b26 0%, #0e1615 100%); }
+    .news-card.tone-news { background: linear-gradient(145deg, #252236 0%, #11121a 100%); }
+    .news-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+    .news-card:hover .news-card-bg { transform: scale(1.04); opacity: 0.6; }
+    .news-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 12, 18, 0.12) 0%, rgba(10, 12, 18, 0.88) 72%);
+    }
+    .news-card-badge-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .news-card-content {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+    .news-meta {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 8px;
+    }
+    .news-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 9px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .news-summary {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .news-link-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
     }
 
-    .editorial-split,
-    .contact-grid {
-      grid-template-columns: 1fr;
+    /* Stats / Highlights */
+    .stats-grid-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
     }
-
-    .project-row {
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 6px 12px;
+    .stat-hero {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding-bottom: 22px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 0;
     }
-
-    .project-period,
-    .project-funding {
+    .stat-hero-num {
+      font-family: var(--serif);
+      font-size: clamp(58px, 6.4vw, 82px);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+    }
+    .stat-hero-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .stat-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-left: 1px solid var(--line);
+    }
+    .stat-tile {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stat-tile-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .stat-tile-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stat-tile-num {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .funding-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding: 16px 0 0;
       font-size: 12.5px;
       color: var(--muted);
     }
-
-    .status-badge {
-      grid-column: 2;
-      grid-row: 1;
+    .funding-strip-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
-  }
-
-  @media (max-width: 600px) {
-    .brand-sub {
-      display: none;
+    .funding-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 12px;
     }
-
-    .pillar-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .pillar-card {
-      min-height: 140px;
-    }
-
-    .stat-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .funding-pill strong {
+      font-family: var(--serif);
+      font-size: 13px;
     }
 
+    /* Controls (Shared for Outputs & Projects) */
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .chip:hover { border-color: var(--ink); }
+    .chip.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
     .search-input {
-      max-width: none;
-      width: 100%;
+      min-width: 240px;
+      padding: 8px 13px;
+      font-size: 13px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      border-radius: 4px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--ink);
+      background: #ffffff;
     }
 
-    .carousel {
-      grid-auto-columns: 82%;
+    /* Editorial List Rows (Outputs & Projects) */
+    .data-list { display: flex; flex-direction: column; }
+    .output-row {
+      display: grid;
+      grid-template-columns: 92px 158px minmax(0, 1fr) 36px;
+      gap: 16px;
+      align-items: start;
+      padding: 17px 6px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.16s ease;
     }
-  }
-</style>
+    .output-row:hover { background: rgba(17, 19, 24, 0.03); }
+    .output-date {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .output-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      white-space: nowrap;
+      width: fit-content;
+    }
+    .output-badge.sci { background: #162336; color: #fff; border-color: #162336; }
+    .output-badge.kci { background: rgba(22, 35, 54, 0.1); color: #162336; border-color: rgba(22, 35, 54, 0.25); }
+    .output-badge.patent-granted { background: #152b26; color: #fff; border-color: #152b26; }
+    .output-badge.patent-filed { background: rgba(21, 43, 38, 0.09); color: #152b26; border-color: rgba(21, 43, 38, 0.24); }
+    .output-badge.award { background: #6d4c1f; color: #fff; border-color: #6d4c1f; }
+    .output-badge.conf { background: rgba(17, 19, 24, 0.05); color: var(--ink); border-color: var(--line-strong); }
+    .output-main { min-width: 0; }
+    .output-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .output-venue {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .output-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .output-link:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .list-more-wrap {
+      display: flex;
+      justify-content: center;
+      padding-top: 24px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px 160px 92px;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 6px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.16s ease;
+    }
+    .project-row:hover { background: rgba(17, 19, 24, 0.03); }
+    .project-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .project-period {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .project-funding {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 3px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      width: fit-content;
+    }
+    .status-badge.ongoing {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* People */
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .person-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 16px 20px;
+      text-align: center;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .person-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.56);
+    }
+    .person-avatar {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+    }
+    .person-role {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .person-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .person-since {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    /* Hover Profile Links Overlay */
+    .person-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      background: rgba(15, 19, 28, 0.88);
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .person-card.has-links:hover .person-overlay,
+    .person-card.has-links:focus-within .person-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .person-overlay-name {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .person-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .profile-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .profile-icon-btn:hover {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: #ffffff;
+      transform: scale(1.06);
+    }
+    .profile-icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    .sub-heading {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .alumni-card {
+      padding: 18px 14px;
+    }
+    .alumni-card .person-avatar {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 10px;
+    }
+    .alumni-card .person-name { font-size: 15px; }
+
+    /* Contact / Position */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 56px;
+      align-items: start;
+    }
+    .contact-info {
+      border-top: 2px solid var(--ink);
+    }
+    .contact-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .contact-value {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .contact-inst-logo {
+      height: 28px;
+      width: auto;
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 52px 28px 44px;
+    }
+    .footer-inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .footer-logo-white {
+      height: 30px;
+      width: auto;
+      margin-bottom: 16px;
+      opacity: 0.94;
+    }
+    .footer-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .footer-meta {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .footer-links a:hover { color: #ffffff; }
+
+    .empty-note {
+      padding: 28px 8px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-inner,
+      .split-layout,
+      .stats-grid-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .stat-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-left: 1px solid var(--line);
+      }
+      .output-row {
+        grid-template-columns: 82px 1fr 34px;
+        gap: 8px 12px;
+      }
+      .output-badge { grid-column: 1 / 3; }
+      .output-main { grid-column: 1 / 3; }
+      .output-link { grid-column: 3; grid-row: 1 / 3; align-self: center; }
+      .project-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+      }
+      .project-period { grid-column: 1 / 2; }
+      .project-funding { grid-column: 1 / 2; }
+      .status-badge { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+    }
+    @media (max-width: 767px) {
+      .topbar-inner { padding: 0 18px; }
+      .nav { display: none; }
+      .hero {
+        padding: 108px 18px 72px;
+        background-image: url("assets/hero/poster-mobile.webp");
+      }
+      .area-grid { grid-template-columns: 1fr; }
+      section { padding: 64px 18px; }
+      .stat-tiles { grid-template-columns: 1fr; }
+      .search-input { width: 100%; min-width: 0; }
+      .hero-video-toggle { right: 16px; bottom: 16px; }
+    }
+  </style>
 </head>
 <body>
 
-<header class="topbar" id="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#home">
-      <img src="assets/brand/dslab.png" alt="DSLab logo">
-      <div class="brand-text">
-        <span class="brand-title">DSLab</span>
-        <span class="brand-sub">AICT Data Science Lab</span>
-      </div>
-    </a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#home" class="active">Home</a>
-      <a href="#news">News</a>
-      <a href="#highlights">Highlights</a>
-      <a href="#projects">Projects</a>
-      <a href="#people">People</a>
-      <a href="#position">Contact</a>
-    </nav>
-  </div>
-</header>
+  <!-- Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" aria-label="Data Science LAB home">
+        <img src="assets/brand/dslab.png" alt="Data Science LAB logo">
+        <span class="brand-title">Data Science LAB</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#news">News</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#projects">Projects</a>
+        <a href="#people">People</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<!-- ── Hero ── -->
-<section class="hero" id="home">
-  <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero/poster-desktop.jpg" aria-hidden="true">
-    <source src="assets/hero/hero-desktop.mp4" type="video/mp4">
-  </video>
-  <div class="hero-scrim"></div>
-  <button class="hero-video-toggle" id="heroVideoToggle" type="button" aria-label="배경 영상 일시정지">❚❚ 일시정지</button>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <h1 class="hero-title">
-        <span>Data</span>
-        <span>Science</span>
-        <span>Laboratory</span>
-      </h1>
-      <p class="hero-affil">ADVANCED INSTITUTE OF CONVERGENCE TECHNOLOGY · AICT</p>
-      <p class="hero-lead">
-        A data-driven laboratory to learn, discover, and innovate for a better world.
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <button type="button" class="hero-video-toggle" id="heroVideoToggle" aria-label="Pause background video">❚❚ Pause</button>
+
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow">Advanced Institute of Convergence Technology · AICT</p>
+        <h1 class="hero-title">Data Science<br>Laboratory</h1>
+        <p class="hero-sub">
+          A data-driven research laboratory building trustworthy, multimodal, and human-centered AI systems for real-world safety, mobility, and accessibility.
+        </p>
+        <div class="hero-actions">
+          <a href="#outputs" class="btn btn-light">Research Outputs ↗</a>
+          <a href="#projects" class="btn">R&amp;D Projects</a>
+        </div>
+      </div>
+
+      <div class="area-grid" aria-label="Core research areas">
+        <a href="#outputs" class="area-card">
+          <div class="area-top">
+            <span class="area-code">MM</span>
+            <span class="area-index">Research Area 01</span>
+          </div>
+          <div>
+            <div class="area-name">Multimodal &amp; Generative AI</div>
+            <div class="area-desc">Video QA, VLM, Korean RAG, sLLM, Generative AI Provenance &amp; Copyright Protection</div>
+          </div>
+        </a>
+        <a href="#outputs" class="area-card">
+          <div class="area-top">
+            <span class="area-code">AD</span>
+            <span class="area-index">Research Area 02</span>
+          </div>
+          <div>
+            <div class="area-name">Autonomous Mobility &amp; UX</div>
+            <div class="area-desc">Autonomous Simulation, Context-Aware In-Vehicle UX, NUI &amp; Voice Interfaces</div>
+          </div>
+        </a>
+        <a href="#projects" class="area-card">
+          <div class="area-top">
+            <span class="area-code">SA</span>
+            <span class="area-index">Research Area 03</span>
+          </div>
+          <div>
+            <div class="area-name">Safety &amp; Anomaly Detection</div>
+            <div class="area-desc">Wildfire LiDAR, Edge Vision, Water Quality, Smart Factory &amp; Disaster Monitoring</div>
+          </div>
+        </a>
+        <a href="#projects" class="area-card">
+          <div class="area-top">
+            <span class="area-code">IA</span>
+            <span class="area-index">Research Area 04</span>
+          </div>
+          <div>
+            <div class="area-name">Inclusive &amp; Human-Centered AI</div>
+            <div class="area-desc">Assistive AR Navigation, Accessibility Data, Smart Aging &amp; Fall Sensing</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & Highlights -->
+  <section class="bg-ivory" id="news">
+    <div class="container split-layout">
+      <div class="split-side">
+        <p class="eyebrow">Latest Highlights</p>
+        <h2 class="section-title">News &amp;<br>Highlights</h2>
+        <p class="section-desc">
+          Selected recent announcements, international journal publications, granted patents, and best paper awards from our lab.
+        </p>
+        <a href="#outputs" class="btn btn-outline-dark">All Outputs ↓</a>
+      </div>
+      <div class="carousel-wrap" id="newsCarousel" aria-label="Latest news and highlights">
+        <div class="empty-note">Loading latest highlights…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research At a Glance -->
+  <section class="bg-stone" id="highlights">
+    <div class="container stats-grid-layout">
+      <div>
+        <p class="eyebrow">Research Overview</p>
+        <h2 class="section-title">Research<br>At a Glance</h2>
+        <p class="section-desc">
+          Key metrics calculated dynamically from our active R&amp;D project portfolio, research publications, patents, awards, and team directory.
+        </p>
+      </div>
+      <div>
+        <div class="stat-hero">
+          <span class="stat-hero-num" id="statTotalProjects">–</span>
+          <span class="stat-hero-label">R&amp;D Projects</span>
+        </div>
+        <div class="stat-tiles">
+          <div class="stat-tile">
+            <div>
+              <span class="stat-tile-label">Ongoing</span>
+              <span class="stat-tile-sub">Active R&amp;D</span>
+            </div>
+            <span class="stat-tile-num" id="statOngoing">–</span>
+          </div>
+          <div class="stat-tile">
+            <div>
+              <span class="stat-tile-label">Finished</span>
+              <span class="stat-tile-sub">Completed R&amp;D</span>
+            </div>
+            <span class="stat-tile-num" id="statFinished">–</span>
+          </div>
+          <div class="stat-tile">
+            <div>
+              <span class="stat-tile-label">Members</span>
+              <span class="stat-tile-sub" id="statAlumniSub">Current team</span>
+            </div>
+            <span class="stat-tile-num" id="statMembers">–</span>
+          </div>
+          <div class="stat-tile">
+            <div>
+              <span class="stat-tile-label">Papers</span>
+              <span class="stat-tile-sub" id="statPapersSub">Journals &amp; Conf.</span>
+            </div>
+            <span class="stat-tile-num" id="statPapers">–</span>
+          </div>
+          <div class="stat-tile">
+            <div>
+              <span class="stat-tile-label">Patents</span>
+              <span class="stat-tile-sub" id="statPatentsSub">Granted &amp; Filed</span>
+            </div>
+            <span class="stat-tile-num" id="statPatents">–</span>
+          </div>
+          <div class="stat-tile">
+            <div>
+              <span class="stat-tile-label">Awards</span>
+              <span class="stat-tile-sub">Best Papers &amp; Prizes</span>
+            </div>
+            <span class="stat-tile-num" id="statAwards">–</span>
+          </div>
+        </div>
+        <div class="funding-strip" id="fundingStrip"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Outputs (Separated from News) -->
+  <section class="bg-ivory" id="outputs">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow">Publications · Patents · Awards</p>
+          <h2 class="section-title">Research Outputs</h2>
+        </div>
+        <p class="section-desc">
+          Browse our peer-reviewed journal papers, conference proceedings, granted and filed patents, and academic awards.
+        </p>
+      </div>
+
+      <div class="controls">
+        <div class="filter-chips" role="tablist" aria-label="Filter research outputs">
+          <button type="button" class="chip active" data-out-filter="all" id="outChipAll">All</button>
+          <button type="button" class="chip" data-out-filter="journal" id="outChipJournal">Journals</button>
+          <button type="button" class="chip" data-out-filter="conf" id="outChipConf">Conferences</button>
+          <button type="button" class="chip" data-out-filter="patent" id="outChipPatent">Patents</button>
+          <button type="button" class="chip" data-out-filter="award" id="outChipAward">Awards</button>
+        </div>
+        <input type="search" class="search-input" id="outputSearch" placeholder="Search title, venue, or year…" aria-label="Search research outputs">
+      </div>
+
+      <div class="data-list" id="outputList">
+        <div class="empty-note">Loading research outputs…</div>
+      </div>
+      <div class="list-more-wrap" id="outputMoreWrap" style="display:none;">
+        <button type="button" class="btn btn-outline-dark" id="outputMoreBtn">Show all</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="bg-stone" id="projects">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow">R&amp;D Portfolio</p>
+          <h2 class="section-title">Projects</h2>
+        </div>
+        <p class="section-desc">
+          Government- and industry-funded research projects led by the Data Science Laboratory, ordered from most recent.
+        </p>
+      </div>
+
+      <div class="controls">
+        <div class="filter-chips" role="tablist" aria-label="Filter projects">
+          <button type="button" class="chip active" data-proj-filter="all" id="projChipAll">All</button>
+          <button type="button" class="chip" data-proj-filter="ongoing" id="projChipOngoing">Ongoing</button>
+          <button type="button" class="chip" data-proj-filter="finished" id="projChipFinished">Finished</button>
+        </div>
+        <input type="search" class="search-input" id="projectSearch" placeholder="Search project title or agency…" aria-label="Search projects">
+      </div>
+
+      <div class="data-list" id="projectList">
+        <div class="empty-note">Loading projects…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- People -->
+  <section class="bg-ivory" id="people">
+    <div class="container">
+      <p class="eyebrow">Research Team</p>
+      <h2 class="section-title">People</h2>
+      <p class="section-desc">
+        Meet the researchers and alumni of the Data Science Laboratory at AICT. Hover over a member card to view profile links when available.
       </p>
-      <div class="hero-actions">
-        <a class="btn-outline" href="#projects">연구 과제 보기 ↗</a>
-        <a class="btn-outline" href="#people">구성원 보기</a>
+
+      <div class="people-grid" id="peopleGrid">
+        <div class="empty-note">Loading team members…</div>
+      </div>
+
+      <h3 class="sub-heading">Alumni</h3>
+      <div class="alumni-grid" id="alumniGrid">
+        <div class="empty-note">Loading alumni…</div>
       </div>
     </div>
+  </section>
 
-    <div class="pillar-grid" aria-label="Core research areas">
-      <a class="pillar-card" href="#projects" data-filter-jump="엣지">
-        <div>
-          <div class="pillar-code">EC</div>
-          <div class="pillar-label">Research Area 01</div>
-          <h2 class="pillar-title">Edge Computing</h2>
-        </div>
-        <p class="pillar-tags">On-Device Intelligence, Data Sovereignty, Autonomous Systems</p>
-      </a>
-      <a class="pillar-card" href="#projects" data-filter-jump="데이터">
-        <div>
-          <div class="pillar-code">ID</div>
-          <div class="pillar-label">Research Area 02</div>
-          <h2 class="pillar-title">Infodemic</h2>
-        </div>
-        <p class="pillar-tags">Misinformation Detection, Network Analysis, Trustworthy AI</p>
-      </a>
-      <a class="pillar-card" href="#projects" data-filter-jump="스마트 에이징">
-        <div>
-          <div class="pillar-code">HC</div>
-          <div class="pillar-label">Research Area 03</div>
-          <h2 class="pillar-title">Health Care</h2>
-        </div>
-        <p class="pillar-tags">Smart Aging, Radar &amp; Vision Sensing, Human Health AI</p>
-      </a>
-      <a class="pillar-card" href="#projects" data-filter-jump="감시">
-        <div>
-          <div class="pillar-code">AD</div>
-          <div class="pillar-label">Research Area 04</div>
-          <h2 class="pillar-title">Anomaly Detection</h2>
-        </div>
-        <p class="pillar-tags">Wildfire LiDAR, Smart Factory, Disaster Safety Monitoring</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── News & Selected Papers ── -->
-<section class="section ivory" id="news">
-  <div class="section-inner">
-    <div class="editorial-split">
+  <!-- Contact / Position -->
+  <section class="bg-stone" id="contact">
+    <div class="container contact-grid">
       <div>
-        <p class="section-kicker">LATEST FROM DSLAB</p>
-        <h2 class="section-heading">News &amp; Papers</h2>
+        <p class="eyebrow">Join &amp; Collaborate</p>
+        <h2 class="section-title">Position &amp;<br>Contact</h2>
         <p class="section-desc">
-          데이터사이언스랩의 최신 연구 소식과 대표 논문입니다.
-        </p>
-        <a class="section-action" href="#position">문의하기 ↗</a>
-      </div>
-      <div class="carousel-wrap">
-        <div class="carousel" id="newsCarousel" aria-label="DSLab news and publications">
-          <div style="padding: 24px 6px; color: var(--muted); font-size: 14px;">데이터를 불러오는 중입니다...</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Research Output Snapshot ── -->
-<section class="section stone" id="highlights">
-  <div class="section-inner">
-    <div class="editorial-split">
-      <div>
-        <p class="section-kicker">RESEARCH OVERVIEW</p>
-        <h2 class="section-heading">Research<br>At a Glance</h2>
-        <p class="section-desc">
-          정부·산업체 R&amp;D 과제와 연구실 구성원 현황입니다.
+          We welcome collaborations with academia, industry, and public institutions, as well as passionate researchers eager to tackle real-world AI challenges.
         </p>
       </div>
-      <div class="stat-area">
-        <div class="stat-big">
-          <span class="stat-num" id="statTotal">—</span>
-          <span class="stat-unit">R&amp;D projects</span>
-        </div>
-        <div class="stat-grid" id="statGrid"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Projects ── -->
-<section class="section ivory" id="projects">
-  <div class="section-inner">
-    <p class="section-kicker">R&amp;D PROJECTS</p>
-    <h2 class="section-heading">Projects</h2>
-    <p class="section-desc">
-      데이터사이언스랩의 주요 수행 과제 목록입니다.
-    </p>
-
-    <div class="filter-bar">
-      <div class="chip-row" role="tablist" aria-label="Filter projects">
-        <button class="chip active" type="button" data-status="all" id="chipAll">All</button>
-        <button class="chip" type="button" data-status="Ongoing" id="chipOngoing">Ongoing</button>
-        <button class="chip" type="button" data-status="Finished" id="chipFinished">Finished</button>
-      </div>
-      <input class="search-input" type="search" id="projectSearch" placeholder="과제명 또는 발주처 검색...">
-    </div>
-
-    <div class="project-list" id="projectList"></div>
-  </div>
-</section>
-
-<!-- ── People ── -->
-<section class="section stone" id="people">
-  <div class="section-inner">
-    <p class="section-kicker">RESEARCH TEAM</p>
-    <h2 class="section-heading">People</h2>
-    <p class="section-desc">
-      차세대융합기술연구원 데이터사이언스랩 연구진입니다.
-    </p>
-
-    <div class="people-grid" id="memberGrid"></div>
-
-    <h3 class="sub-heading">Alumni</h3>
-    <div class="alumni-grid" id="alumniGrid"></div>
-  </div>
-</section>
-
-<!-- ── Position & Contact ── -->
-<section class="section ivory" id="position">
-  <div class="section-inner">
-    <div class="contact-grid">
-      <div>
-        <p class="section-kicker">JOIN &amp; COLLABORATE</p>
-        <h2 class="section-heading">Position</h2>
-        <p class="section-desc" style="font-size: 16px; max-width: 44ch;">
-          An open opportunity: to explore, to collaborate, and to challenge yourself with creative and accomplished people.
-        </p>
-      </div>
-
-      <div class="contact-box">
+      <div class="contact-info">
         <div class="contact-item">
-          <div class="contact-label">ADDRESS</div>
-          <div class="contact-value">(16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">(16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea</div>
         </div>
         <div class="contact-item">
-          <div class="contact-label">INSTITUTION</div>
+          <div class="contact-label">Institution</div>
           <div class="contact-value">
-            <img class="aict-logo-contact" src="assets/brand/aict-logo.png" alt="차세대융합기술연구원 (AICT)">
-            차세대융합기술연구원 (AICT) 데이터사이언스랩
+            <img src="assets/brand/aict-logo.png" alt="Advanced Institute of Convergence Technology (AICT)" class="contact-inst-logo">
+            <div>Advanced Institute of Convergence Technology (AICT) · Data Science Laboratory</div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-ci-badge">
-        <img src="assets/brand/aict-logo.png" alt="차세대융합기술연구원 (AICT)">
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <img src="assets/brand/aict-logo-white.png" alt="Advanced Institute of Convergence Technology (AICT)" class="footer-logo-white">
+        <div class="footer-title">Data Science LAB</div>
+        <div class="footer-meta">
+          (16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea<br>
+          © 2026 Data Science Laboratory · Advanced Institute of Convergence Technology (AICT)
+        </div>
       </div>
-      <div class="footer-brand">Data Science Laboratory</div>
-      (16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea<br>
-      © 2026 Data Science Laboratory · Advanced Institute of Convergence Technology
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#projects">Projects</a>
+        <a href="#people">People</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<script src="config.js"></script>
-<script>
-  let STATE = {
-    news: [],
-    projects: [],
-    people: [],
-    alumni: []
-  };
-  let LOAD_MESSAGE = "데이터를 불러오는 중입니다...";
+  <script src="config.js"></script>
+  <script>
+    const STATE = {
+      news: [],
+      projects: [],
+      people: [],
+      alumni: [],
+      outputFilter: "all",
+      outputQuery: "",
+      outputExpanded: false,
+      projectFilter: "all",
+      projectQuery: "",
+      loaded: false,
+      loadMessage: "Loading data from Google Sheets…"
+    };
 
-  function esc(str) {
-    return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
-  }
+    const OUTPUT_PAGE_SIZE = 12;
 
-  function parseCSV(text) {
-    const rows = [];
-    let row = [], cell = "", inQuotes = false;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i], next = text[i + 1];
-      if (inQuotes) {
-        if (ch === '"' && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') { inQuotes = false; }
-        else { cell += ch; }
+    /* SVG Icons for People Hover Overlay */
+    const ICONS = {
+      linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>',
+      scholar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3m6.82 6L12 12.72 5.18 9 12 5.28 18.82 9M17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72Z"/></svg>',
+      github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>',
+      website: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m6.93 9h-3.06a15.4 15.4 0 0 0-1.18-5.02A8.03 8.03 0 0 1 18.93 11M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14a7.9 7.9 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26m.81 2h3.06a15.4 15.4 0 0 0 1.18 5.02A8.03 8.03 0 0 1 5.07 16m3.06-8H5.07a8.03 8.03 0 0 1 4.24-5.02A15.4 15.4 0 0 0 8.13 8M12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96M14.34 14H9.66a14.4 14.4 0 0 1 0-4h4.68a14.4 14.4 0 0 1 0 4m.35 5.02A15.4 15.4 0 0 0 15.87 14h3.06a8.03 8.03 0 0 1-4.24 5.02ZM16.36 14a16.5 16.5 0 0 0 0-4h3.38a7.9 7.9 0 0 1 0 4Z"/></svg>',
+      email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>'
+    };
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function cleanUrl(raw) {
+      const s = String(raw || "").trim();
+      if (!s || s === "-" || s === "#") return "";
+      if (/^https?:\/\//i.test(s) || /^mailto:/i.test(s)) return s;
+      if (s.includes("@") && !s.includes("/")) return "mailto:" + s;
+      return "";
+    }
+
+    function normalizeAssetPath(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s) || s.startsWith("assets/")) return s;
+      if (s.startsWith("avatars/")) return "assets/" + s;
+      if (/^news-.*\.(png|jpg|jpeg|webp)$/i.test(s)) return "assets/news/" + s;
+      return s;
+    }
+
+    function normalizeDateSort(str) {
+      const m = String(str || "").match(/(\d{4})[.\-/](\d{1,2})/);
+      if (!m) {
+        const y = String(str || "").match(/(\d{4})/);
+        return y ? Number(y[1]) * 100 : 0;
+      }
+      return Number(m[1]) * 100 + Number(m[2]);
+    }
+
+    function formatDateLabel(str) {
+      const m = String(str || "").match(/(\d{4})[.\-/](\d{1,2})/);
+      if (!m) return String(str || "").replace(/\.$/, "").trim();
+      return `${m[1]}.${String(m[2]).padStart(2, "0")}`;
+    }
+
+    function formatPeriod(str) {
+      const parts = String(str || "").split("~").map(s => s.trim()).filter(Boolean);
+      if (parts.length !== 2) return String(str || "").trim();
+      const fmt = p => {
+        const m = p.match(/(\d{4})[.\-/](\d{1,2})/);
+        return m ? `${m[1]}.${String(m[2]).padStart(2, "0")}` : p;
+      };
+      return `${fmt(parts[0])} – ${fmt(parts[1])}`;
+    }
+
+    function projectSortKey(period) {
+      const parts = String(period || "").split("~").map(s => s.trim());
+      const end = normalizeDateSort(parts[1] || parts[0]);
+      const start = normalizeDateSort(parts[0]);
+      return end * 1000000 + start;
+    }
+
+    function classifyOutput(rawCat) {
+      const c = String(rawCat || "").trim();
+      const lower = c.toLowerCase();
+      if (/sci|scie|ssci|esci/.test(lower)) return { group: "journal", label: "SCI(E)", cls: "sci", tone: "tone-journal" };
+      if (/kci/.test(lower)) return { group: "journal", label: "KCI", cls: "kci", tone: "tone-journal" };
+      if (/특허.*등록|patent.*grant/.test(lower)) return { group: "patent", label: "Patent · Granted", cls: "patent-granted", tone: "tone-patent" };
+      if (/특허.*출원|patent.*fil|patent/.test(lower)) return { group: "patent", label: "Patent · Filed", cls: "patent-filed", tone: "tone-patent" };
+      if (/수상|award/.test(lower)) return { group: "award", label: "Award", cls: "award", tone: "tone-award" };
+      if (/구두|oral/.test(lower)) return { group: "conf", label: "Conf. · Oral", cls: "conf", tone: "tone-journal" };
+      if (/포스터|poster/.test(lower)) return { group: "conf", label: "Conf. · Poster", cls: "conf", tone: "tone-journal" };
+      if (/학회|conf/.test(lower)) return { group: "conf", label: "Conference", cls: "conf", tone: "tone-journal" };
+      if (/news|notice|highlight|소식|공지/.test(lower)) return { group: "news", label: c || "News", cls: "conf", tone: "tone-news" };
+      return { group: "other", label: c || "Output", cls: "conf", tone: "tone-news" };
+    }
+
+    function mapFundingShort(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (s.includes("과학기술정보통신부") || s.includes("과기부")) return "MSIT";
+      if (s.includes("행정안전부")) return "MOIS";
+      if (s.includes("해양수산부")) return "MOF";
+      if (s.includes("산업통상자원부")) return "MOTIE";
+      if (s.includes("문화체육관광부")) return "MCST";
+      if (s.includes("중소벤처기업부")) return "MSS";
+      if (s.includes("보건복지부")) return "MOHW";
+      if (s.includes("경기도")) return "Gyeonggi";
+      return s;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell); cell = ""; }
+          else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ""; }
+          else if (ch !== '\r') cell += ch;
+        }
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      return rows.slice(1).filter(r => r.some(v => v.trim())).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+        return obj;
+      });
+    }
+
+    async function fetchSheetTab(sheetId, tabName) {
+      const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tabName)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return parseCSV(await res.text());
+    }
+
+    function sortedOutputs() {
+      return [...STATE.news].sort((a, b) => normalizeDateSort(b.date) - normalizeDateSort(a.date));
+    }
+
+    function renderNews() {
+      const el = document.getElementById("newsCarousel");
+      const items = sortedOutputs();
+      if (!items.length) {
+        el.innerHTML = `<div class="empty-note">${esc(STATE.loaded ? "No highlights available yet." : STATE.loadMessage)}</div>`;
+        return;
+      }
+
+      // Prioritize explicit News/Notice rows first, then SCI(E), Awards, and Granted Patents
+      const explicitNews = items.filter(x => classifyOutput(x.category).group === "news");
+      const featured = items.filter(x => {
+        const meta = classifyOutput(x.category);
+        return meta.cls === "sci" || meta.cls === "award" || meta.cls === "patent-granted";
+      });
+      const highlights = (explicitNews.length ? [...explicitNews, ...featured] : featured).slice(0, 8);
+      const display = highlights.length ? highlights : items.slice(0, 6);
+
+      el.innerHTML = display.map(item => {
+        const meta = classifyOutput(item.category);
+        const imgPath = normalizeAssetPath(item.image);
+        const url = cleanUrl(item.link);
+        const dateLabel = formatDateLabel(item.date);
+        const inner = `
+          ${imgPath ? `<img src="${esc(imgPath)}" alt="" class="news-card-bg" loading="lazy" onerror="this.remove()">` : ""}
+          <div class="news-card-scrim"></div>
+          <span class="news-card-badge-top">${esc(meta.label)}</span>
+          <div class="news-card-content">
+            ${dateLabel ? `<div class="news-meta">${esc(dateLabel)}</div>` : ""}
+            <div class="news-title">${esc(item.title)}</div>
+            ${item.summary ? `<div class="news-summary">${esc(item.summary)}</div>` : ""}
+            ${url ? `<span class="news-link-hint">Read more ↗</span>` : ""}
+          </div>
+        `;
+        return url
+          ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="news-card ${meta.tone}">${inner}</a>`
+          : `<article class="news-card ${meta.tone}">${inner}</article>`;
+      }).join("");
+    }
+
+    function renderStats() {
+      const totalProj = STATE.projects.length;
+      const ongoing = STATE.projects.filter(p => String(p.status || "").toLowerCase() === "ongoing").length;
+      const finished = STATE.projects.filter(p => String(p.status || "").toLowerCase() === "finished").length;
+
+      let journalCount = 0, confCount = 0, grantedPatents = 0, filedPatents = 0, awardsCount = 0;
+      STATE.news.forEach(item => {
+        const meta = classifyOutput(item.category);
+        if (meta.group === "journal") journalCount++;
+        else if (meta.group === "conf") confCount++;
+        else if (meta.cls === "patent-granted") grantedPatents++;
+        else if (meta.cls === "patent-filed") filedPatents++;
+        else if (meta.group === "award") awardsCount++;
+      });
+
+      const papersTotal = journalCount + confCount;
+      const patentsTotal = grantedPatents + filedPatents;
+
+      document.getElementById("statTotalProjects").textContent = STATE.loaded ? totalProj : "–";
+      document.getElementById("statOngoing").textContent = STATE.loaded ? ongoing : "–";
+      document.getElementById("statFinished").textContent = STATE.loaded ? finished : "–";
+      document.getElementById("statMembers").textContent = STATE.loaded ? STATE.people.length : "–";
+      document.getElementById("statAlumniSub").textContent = STATE.loaded && STATE.alumni.length ? `+ ${STATE.alumni.length} alumni` : "Current team";
+      document.getElementById("statPapers").textContent = STATE.loaded ? papersTotal : "–";
+      document.getElementById("statPapersSub").textContent = STATE.loaded ? `${journalCount} journals · ${confCount} conf.` : "Journals & Conf.";
+      document.getElementById("statPatents").textContent = STATE.loaded ? patentsTotal : "–";
+      document.getElementById("statPatentsSub").textContent = STATE.loaded ? `${grantedPatents} granted · ${filedPatents} filed` : "Granted & Filed";
+      document.getElementById("statAwards").textContent = STATE.loaded ? awardsCount : "–";
+
+      // Dynamic top funding agencies
+      const strip = document.getElementById("fundingStrip");
+      if (!STATE.projects.length) { strip.innerHTML = ""; return; }
+      const counts = {};
+      STATE.projects.forEach(p => {
+        const key = mapFundingShort(p.funding);
+        if (key) counts[key] = (counts[key] || 0) + 1;
+      });
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      strip.innerHTML = `<span class="funding-strip-label">Top Funding</span>` +
+        top.map(([k, v]) => `<span class="funding-pill">${esc(k)} <strong>${v}</strong></span>`).join("");
+    }
+
+    function renderOutputs() {
+      const list = document.getElementById("outputList");
+      const moreWrap = document.getElementById("outputMoreWrap");
+      const moreBtn = document.getElementById("outputMoreBtn");
+      const all = sortedOutputs().filter(x => classifyOutput(x.category).group !== "news");
+
+      const cJournal = all.filter(x => classifyOutput(x.category).group === "journal").length;
+      const cConf = all.filter(x => classifyOutput(x.category).group === "conf").length;
+      const cPatent = all.filter(x => classifyOutput(x.category).group === "patent").length;
+      const cAward = all.filter(x => classifyOutput(x.category).group === "award").length;
+
+      document.getElementById("outChipAll").textContent = `All (${all.length})`;
+      document.getElementById("outChipJournal").textContent = `Journals (${cJournal})`;
+      document.getElementById("outChipConf").textContent = `Conferences (${cConf})`;
+      document.getElementById("outChipPatent").textContent = `Patents (${cPatent})`;
+      document.getElementById("outChipAward").textContent = `Awards (${cAward})`;
+
+      if (!all.length) {
+        list.innerHTML = `<div class="empty-note">${esc(STATE.loaded ? "No research outputs found." : STATE.loadMessage)}</div>`;
+        moreWrap.style.display = "none";
+        return;
+      }
+
+      const q = STATE.outputQuery.toLowerCase();
+      const filtered = all.filter(item => {
+        const meta = classifyOutput(item.category);
+        if (STATE.outputFilter !== "all" && meta.group !== STATE.outputFilter) return false;
+        if (q) {
+          const hay = `${item.title} ${item.summary} ${item.date} ${item.category} ${meta.label}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-note">No matching outputs found.</div>`;
+        moreWrap.style.display = "none";
+        return;
+      }
+
+      const showAll = STATE.outputExpanded || Boolean(q);
+      const visible = showAll ? filtered : filtered.slice(0, OUTPUT_PAGE_SIZE);
+
+      list.innerHTML = visible.map(item => {
+        const meta = classifyOutput(item.category);
+        const url = cleanUrl(item.link);
+        return `
+          <article class="output-row">
+            <div class="output-date">${esc(formatDateLabel(item.date))}</div>
+            <div><span class="output-badge ${meta.cls}">${esc(meta.label)}</span></div>
+            <div class="output-main">
+              <div class="output-title">${esc(item.title)}</div>
+              ${item.summary ? `<div class="output-venue">${esc(item.summary)}</div>` : ""}
+            </div>
+            <div>
+              ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="output-link" aria-label="Open publication link">↗</a>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (!showAll && filtered.length > OUTPUT_PAGE_SIZE) {
+        moreWrap.style.display = "flex";
+        moreBtn.textContent = `Show all (${filtered.length}) ↓`;
+      } else if (STATE.outputExpanded && !q && filtered.length > OUTPUT_PAGE_SIZE) {
+        moreWrap.style.display = "flex";
+        moreBtn.textContent = `Show fewer ↑`;
       } else {
-        if (ch === '"') { inQuotes = true; }
-        else if (ch === ',') { row.push(cell); cell = ""; }
-        else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ""; }
-        else if (ch !== '\r') { cell += ch; }
+        moreWrap.style.display = "none";
       }
     }
-    if (cell.length || row.length) { row.push(cell); rows.push(row); }
-    if (rows.length < 2) return [];
-    const headers = rows[0].map(h => h.trim().toLowerCase());
-    return rows.slice(1).filter(r => r.some(v => v.trim())).map(r => {
-      const obj = {};
-      headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
-      return obj;
-    });
-  }
 
-  async function fetchSheetTab(sheetId, tabName) {
-    const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return parseCSV(await res.text());
-  }
+    function renderProjects() {
+      const list = document.getElementById("projectList");
+      const all = [...STATE.projects].sort((a, b) => projectSortKey(b.period) - projectSortKey(a.period));
+      const ongoingCount = all.filter(p => String(p.status || "").toLowerCase() === "ongoing").length;
+      const finishedCount = all.filter(p => String(p.status || "").toLowerCase() === "finished").length;
 
-  function renderNews() {
-    const el = document.getElementById("newsCarousel");
-    if (!STATE.news.length) {
-      el.innerHTML = `<div style="padding: 24px 6px; color: var(--muted); font-size: 14px;">${esc(LOAD_MESSAGE || "등록된 소식이 없습니다.")}</div>`;
-      return;
+      document.getElementById("projChipAll").textContent = `All (${all.length})`;
+      document.getElementById("projChipOngoing").textContent = `Ongoing (${ongoingCount})`;
+      document.getElementById("projChipFinished").textContent = `Finished (${finishedCount})`;
+
+      if (!all.length) {
+        list.innerHTML = `<div class="empty-note">${esc(STATE.loaded ? "No projects found." : STATE.loadMessage)}</div>`;
+        return;
+      }
+
+      const q = STATE.projectQuery.toLowerCase();
+      const filtered = all.filter(p => {
+        const st = String(p.status || "").toLowerCase();
+        if (STATE.projectFilter !== "all" && st !== STATE.projectFilter) return false;
+        if (q) {
+          const hay = `${p.title} ${p.funding} ${p.period} ${p.status}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-note">No matching projects found.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const isOngoing = String(p.status || "").toLowerCase() === "ongoing";
+        return `
+          <article class="project-row">
+            <div class="project-title">${esc(p.title)}</div>
+            <div class="project-period">${esc(formatPeriod(p.period))}</div>
+            <div class="project-funding">${esc(p.funding)}</div>
+            <span class="status-badge ${isOngoing ? "ongoing" : ""}">${isOngoing ? "Ongoing" : "Finished"}</span>
+          </article>
+        `;
+      }).join("");
     }
-    el.innerHTML = STATE.news.map(n => {
-      const tag = n.link ? "a" : "article";
-      const attrs = n.link ? `href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"` : "";
-      const img = n.image || "assets/news/news-data.png";
-      return `
-        <${tag} class="news-card" ${attrs}>
-          <img src="${esc(img)}" alt="${esc(n.title)}">
-          <div class="news-card-body">
-            <p class="news-meta">${esc(n.date)}${n.category ? " · " + esc(n.category) : ""}</p>
-            <h3 class="news-title">${esc(n.title)}</h3>
-            <p class="news-foot">${esc(n.summary)}</p>
+
+    function buildProfileLinks(person) {
+      const candidates = [
+        { key: "linkedin", val: person.linkedin, label: "LinkedIn", icon: ICONS.linkedin },
+        { key: "scholar", val: person.scholar || person.google_scholar || person["google scholar"], label: "Google Scholar", icon: ICONS.scholar },
+        { key: "github", val: person.github, label: "GitHub", icon: ICONS.github },
+        { key: "website", val: person.website || person.homepage || person.link, label: "Website", icon: ICONS.website },
+        { key: "email", val: person.email, label: "Email", icon: ICONS.email }
+      ];
+      return candidates
+        .map(c => ({ ...c, url: cleanUrl(c.val) }))
+        .filter(c => c.url);
+    }
+
+    function renderPersonCard(person, isAlumni) {
+      const imgPath = normalizeAssetPath(person.img || person.image);
+      const links = buildProfileLinks(person);
+      const hasLinks = links.length > 0;
+      const overlay = hasLinks ? `
+        <div class="person-overlay">
+          <div class="person-overlay-name">${esc(person.name)}</div>
+          <div class="person-links-row">
+            ${links.map(l => `
+              <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="profile-icon-btn" title="${esc(l.label)}" aria-label="${esc(person.name)} ${esc(l.label)}">
+                ${l.icon}
+              </a>
+            `).join("")}
           </div>
-        </${tag}>
-      `;
-    }).join("");
-  }
-
-  function renderStats() {
-    if (!STATE.projects.length && !STATE.people.length && LOAD_MESSAGE) {
-      document.getElementById("statTotal").textContent = "—";
-      document.getElementById("chipAll").textContent = "All";
-      document.getElementById("chipOngoing").textContent = "Ongoing";
-      document.getElementById("chipFinished").textContent = "Finished";
-      document.getElementById("statGrid").innerHTML = "";
-      return;
-    }
-    const total = STATE.projects.length;
-    const ongoing = STATE.projects.filter(p => (p.status || "").toLowerCase() === "ongoing").length;
-    const finished = STATE.projects.filter(p => (p.status || "").toLowerCase() === "finished").length;
-    const members = STATE.people.length;
-
-    const counts = {};
-    STATE.projects.forEach(p => {
-      const k = (p.funding || "기타").trim();
-      if (!k) return;
-      counts[k] = (counts[k] || 0) + 1;
-    });
-    const topFunding = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
-
-    document.getElementById("statTotal").textContent = total;
-    document.getElementById("chipAll").textContent = `All (${total})`;
-    document.getElementById("chipOngoing").textContent = `Ongoing (${ongoing})`;
-    document.getElementById("chipFinished").textContent = `Finished (${finished})`;
-
-    const cells = [
-      { label: "Ongoing", val: ongoing, lead: true },
-      { label: "Finished", val: finished },
-      { label: "Members", val: members },
-      ...topFunding.map(([label, val]) => ({ label: label.replace("과학기술정보통신부", "과기정통부"), val }))
-    ];
-    document.getElementById("statGrid").innerHTML = cells.map(c => `
-      <div class="stat-cell${c.lead ? " lead" : ""}">
-        <span class="stat-label">${esc(c.label)}</span>
-        <span class="stat-val">${c.val}</span>
-      </div>
-    `).join("");
-  }
-
-  let currentStatus = "all";
-  let currentQuery = "";
-
-  function renderProjects() {
-    const q = currentQuery.trim().toLowerCase();
-    const filtered = STATE.projects.filter(p => {
-      const st = (p.status || "").toLowerCase();
-      const okStatus = currentStatus === "all" || st === currentStatus.toLowerCase();
-      const okQuery = !q || (p.title || "").toLowerCase().includes(q) || (p.funding || "").toLowerCase().includes(q);
-      return okStatus && okQuery;
-    });
-    const projectList = document.getElementById("projectList");
-    if (!STATE.projects.length && LOAD_MESSAGE) {
-      projectList.innerHTML = `<div style="padding: 28px 6px; color: var(--muted); font-size: 14px;">${esc(LOAD_MESSAGE)}</div>`;
-      return;
-    }
-    if (!filtered.length) {
-      projectList.innerHTML = '<div style="padding: 28px 6px; color: var(--muted); font-size: 14px;">조건에 맞는 과제가 없습니다.</div>';
-      return;
-    }
-    projectList.innerHTML = filtered.map(p => {
-      const cls = (p.status || "").toLowerCase() === "ongoing" ? "ongoing" : "finished";
+        </div>
+      ` : "";
       return `
-        <article class="project-row">
-          <div class="project-title">${esc(p.title)}</div>
-          <div class="project-meta-cell project-period">${esc(p.period)}</div>
-          <div class="project-meta-cell project-funding">${esc(p.funding)}</div>
-          <span class="status-badge ${cls}">${esc(p.status)}</span>
+        <article class="person-card ${isAlumni ? "alumni-card" : ""} ${hasLinks ? "has-links" : ""}">
+          ${imgPath ? `<img src="${esc(imgPath)}" alt="${esc(person.name)}" class="person-avatar" loading="lazy">` : ""}
+          ${!isAlumni && person.role ? `<div class="person-role">${esc(person.role)}</div>` : ""}
+          <div class="person-name">${esc(person.name)}</div>
+          ${person.since ? `<div class="person-since">${esc(person.since)}</div>` : ""}
+          ${overlay}
         </article>
       `;
-    }).join("");
-  }
-
-  function renderPeople() {
-    const memberGrid = document.getElementById("memberGrid");
-    if (!STATE.people.length && LOAD_MESSAGE) {
-      memberGrid.innerHTML = `<div style="padding: 20px 6px; color: var(--muted); font-size: 14px;">${esc(LOAD_MESSAGE)}</div>`;
-    } else {
-      memberGrid.innerHTML = STATE.people.map(m => `
-        <article class="person-card">
-          <img class="person-avatar" src="${esc(m.img || 'assets/brand/dslab.png')}" alt="${esc(m.name)}">
-          <div class="person-role">${esc(m.role)}</div>
-          <div class="person-name">${esc(m.name)}</div>
-          <div class="person-since">${esc(m.since)}</div>
-        </article>
-      `).join("");
     }
 
-    const alumniGrid = document.getElementById("alumniGrid");
-    alumniGrid.innerHTML = STATE.alumni.map(m => `
-      <article class="alumni-card">
-        <img class="person-avatar" src="${esc(m.img || 'assets/brand/dslab.png')}" alt="${esc(m.name)}">
-        <div class="person-name">${esc(m.name)}</div>
-        <div class="person-since">${esc(m.since)}</div>
-      </article>
-    `).join("");
-  }
+    function renderPeople() {
+      const pGrid = document.getElementById("peopleGrid");
+      const aGrid = document.getElementById("alumniGrid");
+      pGrid.innerHTML = STATE.people.length
+        ? STATE.people.map(p => renderPersonCard(p, false)).join("")
+        : `<div class="empty-note">${esc(STATE.loaded ? "No team members listed." : STATE.loadMessage)}</div>`;
+      aGrid.innerHTML = STATE.alumni.length
+        ? STATE.alumni.map(a => renderPersonCard(a, true)).join("")
+        : `<div class="empty-note">${esc(STATE.loaded ? "No alumni listed." : STATE.loadMessage)}</div>`;
+    }
 
-  function renderAll() {
-    renderNews();
-    renderStats();
-    renderProjects();
-    renderPeople();
-  }
+    function renderAll() {
+      renderNews();
+      renderStats();
+      renderOutputs();
+      renderProjects();
+      renderPeople();
+    }
 
-  // Sticky topbar state
-  const topbar = document.getElementById("topbar");
-  const onScroll = () => topbar.classList.toggle("scrolled", window.scrollY > 24);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+    /* Filter & Search Events */
+    document.querySelectorAll("[data-out-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-out-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        STATE.outputFilter = btn.dataset.outFilter;
+        STATE.outputExpanded = false;
+        renderOutputs();
+      });
+    });
+    document.getElementById("outputSearch").addEventListener("input", e => {
+      STATE.outputQuery = e.target.value.trim();
+      renderOutputs();
+    });
+    document.getElementById("outputMoreBtn").addEventListener("click", () => {
+      STATE.outputExpanded = !STATE.outputExpanded;
+      renderOutputs();
+    });
 
-  // Cross-browser responsive hero video loader (MP4/H.264 primary, no broken <source media>)
-  const heroVideo = document.getElementById("heroVideo");
-  const heroVideoToggle = document.getElementById("heroVideoToggle");
-  if (heroVideo) {
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const isTablet = !isMobile && window.matchMedia("(max-width: 1199px)").matches;
-    const saveData = navigator.connection && navigator.connection.saveData;
+    document.querySelectorAll("[data-proj-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-proj-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        STATE.projectFilter = btn.dataset.projFilter;
+        renderProjects();
+      });
+    });
+    document.getElementById("projectSearch").addEventListener("input", e => {
+      STATE.projectQuery = e.target.value.trim();
+      renderProjects();
+    });
 
-    if (saveData) {
-      heroVideo.remove();
-      if (heroVideoToggle) heroVideoToggle.remove();
-    } else {
+    /* Topbar Scroll State + Scroll-Spy */
+    const topbar = document.getElementById("topbar");
+    const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    function updateScrollUI() {
+      topbar.classList.toggle("scrolled", window.scrollY > 40);
+      const scrollPos = window.scrollY + 140;
+      let currentId = sections[0]?.id || "home";
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollPos) currentId = sec.id;
+      }
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
+    }
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    /* Responsive Hero Background Video (Direct H.264 MP4) */
+    const heroVideo = document.getElementById("heroVideo");
+    const heroToggle = document.getElementById("heroVideoToggle");
+
+    function pickHeroSource() {
+      const w = window.innerWidth;
+      if (w <= 767) return { src: "assets/hero/hero-mobile.mp4", poster: "assets/hero/poster-mobile.webp" };
+      if (w <= 1199) return { src: "assets/hero/hero-tablet.mp4", poster: "assets/hero/poster-desktop.webp" };
+      return { src: "assets/hero/hero-desktop.mp4", poster: "assets/hero/poster-desktop.webp" };
+    }
+
+    function initHeroVideo() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.saveData) {
+        heroToggle.style.display = "none";
+        return;
+      }
+      const chosen = pickHeroSource();
+      heroVideo.poster = chosen.poster;
+      heroVideo.src = chosen.src;
       heroVideo.muted = true;
       heroVideo.defaultMuted = true;
-      heroVideo.playsInline = true;
-      heroVideo.loop = true;
-
-      const posterSrc = isMobile ? "assets/hero/poster-mobile.jpg" : "assets/hero/poster-desktop.jpg";
-      const videoSrc = isMobile
-        ? "assets/hero/hero-mobile.mp4"
-        : isTablet
-          ? "assets/hero/hero-tablet.mp4"
-          : "assets/hero/hero-desktop.mp4";
-
-      heroVideo.setAttribute("poster", posterSrc);
-      const sourceEl = heroVideo.querySelector("source");
-      if (sourceEl && sourceEl.getAttribute("src") !== videoSrc) {
-        sourceEl.setAttribute("src", videoSrc);
-        heroVideo.load();
-      }
-
-      const tryPlay = () => {
-        const p = heroVideo.play();
-        if (p && typeof p.catch === "function") p.catch(() => {});
-      };
-      tryPlay();
-      heroVideo.addEventListener("canplay", tryPlay, { once: true });
-
-      if (heroVideoToggle) {
-        heroVideoToggle.addEventListener("click", () => {
-          if (heroVideo.paused) {
-            heroVideo.play().catch(() => {});
-            heroVideoToggle.textContent = "❚❚ 일시정지";
-            heroVideoToggle.setAttribute("aria-label", "배경 영상 일시정지");
-          } else {
-            heroVideo.pause();
-            heroVideoToggle.textContent = "▶ 재생";
-            heroVideoToggle.setAttribute("aria-label", "배경 영상 재생");
-          }
-        });
-      }
+      heroVideo.setAttribute("muted", "");
+      heroVideo.addEventListener("canplay", () => heroVideo.classList.add("is-ready"), { once: true });
+      heroVideo.addEventListener("playing", () => {
+        heroVideo.classList.add("is-ready");
+        heroToggle.textContent = "❚❚ Pause";
+        heroToggle.setAttribute("aria-label", "Pause background video");
+      });
+      heroVideo.addEventListener("pause", () => {
+        heroToggle.textContent = "▶ Play";
+        heroToggle.setAttribute("aria-label", "Play background video");
+      });
+      heroVideo.load();
+      const p = heroVideo.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
     }
-  }
 
-  document.querySelectorAll(".chip[data-status]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".chip[data-status]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentStatus = btn.dataset.status;
-      renderProjects();
+    heroToggle.addEventListener("click", () => {
+      if (heroVideo.paused) heroVideo.play().catch(() => {});
+      else heroVideo.pause();
     });
-  });
+    initHeroVideo();
 
-  const searchInput = document.getElementById("projectSearch");
-  searchInput.addEventListener("input", () => {
-    currentQuery = searchInput.value;
-    renderProjects();
-  });
-
-  document.querySelectorAll("[data-filter-jump]").forEach(card => {
-    card.addEventListener("click", () => {
-      const kw = card.dataset.filterJump;
-      searchInput.value = kw;
-      currentQuery = kw;
-      currentStatus = "all";
-      document.querySelectorAll(".chip[data-status]").forEach(b => b.classList.toggle("active", b.dataset.status === "all"));
-      renderProjects();
-    });
-  });
-
-  renderAll();
-
-  // Live Google Sheets sync (when config.js has SHEET_ID)
-  (async () => {
-    const cfg = window.DSLAB_CONFIG || {};
-    if (!cfg.SHEET_ID) {
-      LOAD_MESSAGE = "config.js에 Google Sheets ID를 입력해 주세요.";
-      renderAll();
-      return;
-    }
-    try {
-      const [news, projects, people, alumni] = await Promise.all([
-        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.news),
-        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.projects),
-        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.people),
-        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.alumni)
-      ]);
-      STATE.news = news;
-      STATE.projects = projects;
-      STATE.people = people;
-      STATE.alumni = alumni;
-      LOAD_MESSAGE = "";
-      renderAll();
-    } catch (e) {
-      console.warn("Google Sheets sync failed:", e);
-      LOAD_MESSAGE = "구글 시트 데이터를 불러오지 못했습니다. 공유 설정(링크가 있는 모든 사용자 · 뷰어)을 확인해 주세요.";
-      renderAll();
-    }
-  })();
-</script>
+    /* Load Live Google Sheets Data */
+    renderAll();
+    (async () => {
+      const cfg = window.DSLAB_CONFIG || {};
+      if (!cfg.SHEET_ID) {
+        STATE.loadMessage = "Please set SHEET_ID in config.js to connect your Google Sheet.";
+        renderAll();
+        return;
+      }
+      try {
+        const [news, projects, people, alumni] = await Promise.all([
+          fetchSheetTab(cfg.SHEET_ID, cfg.TABS.news),
+          fetchSheetTab(cfg.SHEET_ID, cfg.TABS.projects),
+          fetchSheetTab(cfg.SHEET_ID, cfg.TABS.people),
+          fetchSheetTab(cfg.SHEET_ID, cfg.TABS.alumni)
+        ]);
+        STATE.news = news;
+        STATE.projects = projects;
+        STATE.people = people;
+        STATE.alumni = alumni;
+        STATE.loaded = true;
+        renderAll();
+      } catch (err) {
+        console.error("Failed to load Google Sheets:", err);
+        STATE.loadMessage = "Could not load Google Sheets data. Please check sheet sharing settings.";
+        renderAll();
+      }
+    })();
+  </script>
 </body>
 </html>
