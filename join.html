@@ -406,8 +406,8 @@
     /* About */
     .split-layout {
       display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 52px;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 48px;
       align-items: start;
     }
     .about-body {
@@ -1149,7 +1149,7 @@
     function updateScrollUI() {
       topbar.classList.toggle("scrolled", window.scrollY > 40);
       const scrollPos = window.scrollY + 140;
-      let currentId = sections[0]?.id || "";
+      let currentId = "";
       for (const sec of sections) {
         if (sec.offsetTop <= scrollPos) currentId = sec.id;
       }
