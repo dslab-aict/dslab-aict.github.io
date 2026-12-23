@@ -1056,6 +1056,30 @@
       line-height: 1.6;
       color: var(--ink);
     }
+    .modal-cv-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .modal-cv-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .modal-cv-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
     .modal-tags {
       display: flex;
       flex-wrap: wrap;
@@ -2077,7 +2101,7 @@
     function renderPersonCard(person, idx, isAlumni) {
       const imgPath = normalizeAssetPath(person.img || person.image);
       const links = buildProfileLinks(person);
-      const hasExtra = links.length > 0 || Boolean(person.bio || person.affiliation || person.interests || person.research);
+      const hasExtra = links.length > 0 || Boolean(person.affiliation || person.interests || person.research || person.education || person.edu || person.experience || person.exp || person.career);
       const roleLabel = isAlumni ? "Alumni" : (person.role || "Member");
       return `
         <article class="person-card ${isAlumni ? "alumni-card" : ""}" role="button" tabindex="0" data-person-kind="${isAlumni ? "alumni" : "people"}" data-person-idx="${idx}" aria-label="View profile of ${esc(person.name)} (${esc(roleLabel)})">
@@ -2090,6 +2114,14 @@
       `;
     }
 
+    function parseCvItems(raw) {
+      if (!raw) return [];
+      return String(raw)
+        .split(/\r?\n|\||;/)
+        .map(s => s.trim().replace(/^[-*•·]\s*/, "").trim())
+        .filter(Boolean);
+    }
+
     function openProfileModal(kind, idx) {
       const list = kind === "alumni" ? STATE.alumni : STATE.people;
       const person = list[idx];
@@ -2098,9 +2130,11 @@
       const imgPath = normalizeAssetPath(person.img || person.image);
       const links = buildProfileLinks(person);
       const affiliation = person.affiliation || person.org || "";
-      const bio = person.bio || person.about || person.description || "";
       const rawInterests = person.interests || person.research || person.keywords || "";
       const tags = rawInterests ? rawInterests.split(/[,;/]/).map(s => s.trim()).filter(Boolean) : [];
+      const educationItems = parseCvItems(person.education || person.edu || "");
+      const experienceItems = parseCvItems(person.experience || person.exp || person.career || "");
+      const hasAnyDetails = Boolean(affiliation || educationItems.length || experienceItems.length || tags.length || links.length);
 
       document.getElementById("modalBody").innerHTML = `
         <div class="modal-head">
@@ -2117,10 +2151,16 @@
             <div class="modal-text">${esc(affiliation)}</div>
           </div>
         ` : ""}
-        ${bio ? `
+        ${educationItems.length ? `
           <div class="modal-section">
-            <div class="modal-label">Biography</div>
-            <div class="modal-text">${esc(bio)}</div>
+            <div class="modal-label">Education</div>
+            <ul class="modal-cv-list">${educationItems.map(item => `<li>${esc(item)}</li>`).join("")}</ul>
+          </div>
+        ` : ""}
+        ${experienceItems.length ? `
+          <div class="modal-section">
+            <div class="modal-label">Experience</div>
+            <ul class="modal-cv-list">${experienceItems.map(item => `<li>${esc(item)}</li>`).join("")}</ul>
           </div>
         ` : ""}
         ${tags.length ? `
@@ -2129,6 +2169,7 @@
             <div class="modal-tags">${tags.map(t => `<span class="modal-tag">${esc(t)}</span>`).join("")}</div>
           </div>
         ` : ""}
+        ${hasAnyDetails ? `
         <div class="modal-section">
           <div class="modal-label">Links &amp; Contact</div>
           ${links.length
@@ -2141,6 +2182,11 @@
               </div>`
             : `<div class="modal-empty-links">No external profile links added yet.</div>`}
         </div>
+        ` : `
+        <div class="modal-section">
+          <div class="modal-empty-links">No additional profile details yet.</div>
+        </div>
+        `}
       `;
       document.getElementById("profileModal").classList.add("open");
       document.body.style.overflow = "hidden";
