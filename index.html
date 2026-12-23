@@ -884,7 +884,39 @@
       width: auto;
       margin-bottom: 8px;
     }
-
+    .email-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .email-display {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .email-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
     /* Footer */
     footer {
       background: var(--dark);
@@ -901,10 +933,16 @@
       justify-content: space-between;
       gap: 28px;
     }
+    .footer-logo-link {
+      display: inline-block;
+      line-height: 0;
+      margin-bottom: 16px;
+      transition: opacity 0.2s ease;
+    }
+    .footer-logo-link:hover { opacity: 0.78; }
     .footer-logo-white {
       height: 30px;
       width: auto;
-      margin-bottom: 16px;
       opacity: 0.94;
     }
     .footer-title {
@@ -1240,10 +1278,13 @@
           <div class="contact-value">(16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea</div>
         </div>
         <div class="contact-item">
-          <div class="contact-label">Institution</div>
+          <div class="contact-label">E-mail</div>
           <div class="contact-value">
-            <img src="assets/brand/aict-logo.png" alt="Advanced Institute of Convergence Technology (AICT)" class="contact-inst-logo">
-            <div>Advanced Institute of Convergence Technology (AICT) · Data Science Laboratory</div>
+            <div class="email-display" id="contactEmailText" aria-label="Contact email address">Loading…</div>
+            <div class="email-action-row">
+              <button type="button" class="email-btn" id="sendEmailBtn">Send Email ↗</button>
+              <button type="button" class="email-btn" id="copyEmailBtn">Copy Address</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1254,7 +1295,9 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <img src="assets/brand/aict-logo-white.png" alt="Advanced Institute of Convergence Technology (AICT)" class="footer-logo-white">
+        <a href="https://aict.snu.ac.kr" target="_blank" rel="noopener noreferrer" class="footer-logo-link" aria-label="Visit Advanced Institute of Convergence Technology (AICT)">
+          <img src="assets/brand/aict-logo-white.png" alt="Advanced Institute of Convergence Technology (AICT)" class="footer-logo-white">
+        </a>
         <div class="footer-title">Data Science LAB</div>
         <div class="footer-meta">
           (16229) A1301, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea<br>
@@ -1769,6 +1812,49 @@
       else heroVideo.pause();
     });
     initHeroVideo();
+
+    /* Obfuscated Contact Email (anti-scraper) */
+    (function initProtectedEmail() {
+      const u = [103, 121, 117, 119, 111, 110, 46, 115, 111, 110, 103];
+      const d = [115, 110, 117, 46, 97, 99, 46, 107, 114];
+      const dec = arr => String.fromCharCode(...arr);
+      const user = dec(u);
+      const domain = dec(d);
+      const full = user + String.fromCharCode(64) + domain;
+
+      const textEl = document.getElementById("contactEmailText");
+      if (textEl) textEl.textContent = user + " [at] " + domain;
+
+      const sendBtn = document.getElementById("sendEmailBtn");
+      if (sendBtn) {
+        sendBtn.addEventListener("click", () => {
+          window.location.href = "mail" + "to:" + full;
+        });
+      }
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const done = () => {
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(full).then(done).catch(() => {});
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = full;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
+    })();
 
     /* Load Live Google Sheets Data */
     renderAll();
