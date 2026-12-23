@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Data Science LAB · AICT</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png">
@@ -50,6 +50,8 @@
       right: 0;
       z-index: 100;
       height: 68px;
+      height: calc(68px + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
       display: flex;
       align-items: center;
       color: #ffffff;
@@ -177,6 +179,7 @@
     .mobile-menu {
       position: fixed;
       top: 68px;
+      top: calc(68px + env(safe-area-inset-top));
       left: 0;
       right: 0;
       z-index: 99;
@@ -224,6 +227,7 @@
       background-position: center;
       color: #ffffff;
       padding: 120px 28px 72px;
+      padding: calc(120px + env(safe-area-inset-top)) 28px calc(72px + env(safe-area-inset-bottom));
     }
     .hero video {
       position: absolute;
@@ -1010,7 +1014,12 @@
       display: none;
       align-items: center;
       justify-content: center;
+      height: 100vh;
+      height: 100dvh;
       padding: 20px;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      overflow: hidden;
+      overscroll-behavior: contain;
       background: rgba(10, 12, 18, 0.62);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -1018,21 +1027,39 @@
     .modal-backdrop.open { display: flex; }
     .modal-dialog {
       position: relative;
+      display: flex;
+      flex-direction: column;
       width: 100%;
       max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 32px 28px 28px;
+      max-height: 85vh;
+      max-height: 85dvh;
+      max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overflow: hidden;
+      padding: 0;
       border-radius: 8px;
       background: var(--ivory);
       color: var(--ink);
       border: 1px solid var(--line-strong);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      overscroll-behavior: contain;
+    }
+    .modal-toolbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 12px 14px 2px;
+    }
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 0 28px 28px;
     }
     .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
+      flex: 0 0 auto;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -1053,7 +1080,6 @@
       align-items: center;
       gap: 18px;
       margin-bottom: 18px;
-      padding-right: 28px;
     }
     .modal-avatar {
       width: 84px;
@@ -1397,6 +1423,7 @@
       .menu-toggle { display: inline-flex; }
       .hero {
         padding: 108px 18px 72px;
+        padding: calc(108px + env(safe-area-inset-top)) 18px calc(72px + env(safe-area-inset-bottom));
         background-image: url("assets/hero/poster-mobile.webp");
       }
       .area-grid { grid-template-columns: 1fr; }
@@ -1404,6 +1431,8 @@
       .stat-tiles { grid-template-columns: 1fr; }
       .search-input { width: 100%; min-width: 0; }
       .hero-video-toggle { right: 16px; bottom: 16px; }
+      .modal-toolbar { padding: 10px 12px 2px; }
+      .modal-body { padding: 0 20px 22px; }
     }
   </style>
 </head>
@@ -1752,8 +1781,10 @@
   <!-- Member Profile Popup Modal -->
   <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
     <div class="modal-dialog">
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close profile dialog">×</button>
-      <div id="modalBody"></div>
+      <div class="modal-toolbar">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close profile dialog">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
     </div>
   </div>
 
@@ -2297,12 +2328,16 @@
         `}
       `;
       document.getElementById("profileModal").classList.add("open");
+      const modalBody = document.getElementById("modalBody");
+      modalBody.scrollTop = 0;
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
     }
 
     function closeProfileModal() {
       document.getElementById("profileModal").classList.remove("open");
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     }
 
     function renderPeople() {
