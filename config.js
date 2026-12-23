@@ -5,7 +5,7 @@
 //    (비워 두면 index.html 안의 기본 데이터를 보여 줍니다.)
 
 window.DSLAB_CONFIG = {
-  SHEET_ID: "",
+  SHEET_ID: "1rRlteF_eyDzquXUSh2jfiXMkhcPFhRC7CoCN-SVS_qQ",
   TABS: {
     news: "News",
     projects: "Projects",
