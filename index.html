@@ -13,8 +13,8 @@
       --ivory: #f6f5f1;
       --stone: #dcd9ce;
       --ink: #111318;
-      --muted: #5a6069;
-      --line: rgba(17, 19, 24, 0.14);
+      --muted: #4a5058;
+      --line: rgba(17, 19, 24, 0.16);
       --line-strong: rgba(17, 19, 24, 0.28);
       --dark: #0f1116;
       --dark-soft: #1a1e26;
@@ -130,6 +130,52 @@
     .nav a.active::after,
     .nav a:hover::after { transform: scaleX(1); }
 
+    /* Mobile Hamburger & Drawer */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      background: rgba(12, 16, 24, 0.34);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .topbar.scrolled .menu-toggle {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .menu-toggle svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; }
+    .mobile-menu {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      display: none;
+      flex-direction: column;
+      padding: 12px 20px 20px;
+      background: rgba(15, 19, 28, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 13px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0.86;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a.active { opacity: 1; font-weight: 700; }
+
     /* Hero */
     .hero {
       position: relative;
@@ -161,8 +207,8 @@
       inset: 0;
       z-index: 1;
       background:
-        linear-gradient(180deg, rgba(8, 11, 18, 0.56) 0%, rgba(8, 11, 18, 0.30) 42%, rgba(8, 11, 18, 0.78) 100%),
-        linear-gradient(90deg, rgba(8, 11, 18, 0.66) 0%, rgba(8, 11, 18, 0.24) 55%, rgba(8, 11, 18, 0.44) 100%);
+        radial-gradient(ellipse 62% 68% at 22% 76%, rgba(8, 11, 18, 0.72) 0%, rgba(8, 11, 18, 0.34) 55%, rgba(8, 11, 18, 0.08) 100%),
+        linear-gradient(180deg, rgba(8, 11, 18, 0.42) 0%, rgba(8, 11, 18, 0.08) 40%, rgba(8, 11, 18, 0.56) 100%);
       pointer-events: none;
     }
     .hero-inner {
@@ -257,17 +303,35 @@
       min-height: 168px;
       padding: 20px;
       border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: var(--glass-dark);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 19, 28, 0.52);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+      cursor: pointer;
     }
     .area-card:hover {
-      background: var(--glass-dark-hover);
-      border-color: rgba(255, 255, 255, 0.42);
+      background: rgba(15, 19, 28, 0.74);
+      border-color: rgba(255, 255, 255, 0.46);
       transform: translateY(-2px);
     }
+    .area-desc {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .area-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .area-card:hover .area-cta { color: #ffffff; }
     .area-top {
       display: flex;
       align-items: baseline;
@@ -612,6 +676,66 @@
       border-color: var(--ink);
       background: #ffffff;
     }
+    .active-area-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0 4px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .active-area-bar.visible { display: flex; }
+    .active-area-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .active-area-clear {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .active-area-clear:hover { color: var(--ink); }
+
+    /* Skeleton UI */
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel {
+      background: linear-gradient(90deg, rgba(17, 19, 24, 0.06) 25%, rgba(17, 19, 24, 0.12) 50%, rgba(17, 19, 24, 0.06) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: 4px;
+    }
+    .skel-news-card {
+      flex: 0 0 286px;
+      min-height: 312px;
+      border-radius: 6px;
+    }
+    .skel-row {
+      height: 64px;
+      margin: 10px 0;
+      border-radius: 4px;
+    }
+    .skel-person {
+      height: 200px;
+      border-radius: 4px;
+    }
+    .skel-person-sm {
+      height: 152px;
+      border-radius: 4px;
+    }
 
     /* Editorial List Rows (Outputs & Projects) */
     .data-list { display: flex; flex-direction: column; }
@@ -711,6 +835,44 @@
       font-size: 13px;
       color: var(--muted);
     }
+    .project-role-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      margin-right: 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      vertical-align: 1px;
+      white-space: nowrap;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      background: rgba(17, 19, 24, 0.03);
+    }
+    .project-role-badge.pi {
+      background: #111318;
+      border-color: #111318;
+      color: #ffffff;
+    }
+    .project-role-badge.co {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .filter-group-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--line-strong);
+    }
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -742,13 +904,32 @@
       padding: 24px 16px 20px;
       text-align: center;
       border: 1px solid var(--line-strong);
-      background: rgba(255, 255, 255, 0.28);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      background: rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .person-card:hover {
+    .person-card:hover,
+    .person-card:focus-visible {
       transform: translateY(-2px);
       border-color: var(--ink);
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 20px rgba(17, 19, 24, 0.08);
+      outline: none;
+    }
+    .person-card-hint {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--muted);
+      opacity: 0.72;
+      transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+    .person-card:hover .person-card-hint {
+      opacity: 1;
+      color: var(--ink);
+      transform: translate(1px, -1px);
     }
     .person-avatar {
       width: 82px;
@@ -775,61 +956,147 @@
       font-size: 11.5px;
       color: var(--muted);
     }
-    /* Hover Profile Links Overlay */
-    .person-overlay {
-      position: absolute;
+
+    /* Profile Modal Popup */
+    .modal-backdrop {
+      position: fixed;
       inset: 0;
-      display: flex;
-      flex-direction: column;
+      z-index: 200;
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 16px;
-      background: rgba(15, 19, 28, 0.88);
-      color: #ffffff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      padding: 20px;
+      background: rgba(10, 12, 18, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
-    .person-card.has-links:hover .person-overlay,
-    .person-card.has-links:focus-within .person-overlay {
-      opacity: 1;
-      pointer-events: auto;
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px 28px 28px;
+      border-radius: 8px;
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
-    .person-overlay-name {
-      font-family: var(--serif);
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .person-links-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .profile-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
-    }
-    .profile-icon-btn:hover {
-      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      background: transparent;
       color: var(--ink);
-      border-color: #ffffff;
-      transform: scale(1.06);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
     }
-    .profile-icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .modal-close:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      padding-right: 28px;
+    }
+    .modal-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .modal-role {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .modal-name {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .modal-period {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .modal-section {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .modal-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .modal-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .modal-tag {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: rgba(17, 19, 24, 0.06);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .modal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: #ffffff;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .modal-link-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .modal-link-btn svg { width: 15px; height: 15px; fill: currentColor; }
+    .modal-empty-links {
+      font-size: 13px;
+      color: var(--muted);
+    }
 
     .sub-heading {
       font-family: var(--serif);
@@ -960,14 +1227,12 @@
       line-height: 1.65;
       color: rgba(255, 255, 255, 0.62);
     }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.7);
+    .footer-updated {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .footer-links a:hover { color: #ffffff; }
 
     .empty-note {
       padding: 28px 8px;
@@ -1006,6 +1271,7 @@
     @media (max-width: 767px) {
       .topbar-inner { padding: 0 18px; }
       .nav { display: none; }
+      .menu-toggle { display: inline-flex; }
       .hero {
         padding: 108px 18px 72px;
         background-image: url("assets/hero/poster-mobile.webp");
@@ -1036,8 +1302,20 @@
         <a href="#people">People</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#home" class="active">Home</a>
+    <a href="#news">News</a>
+    <a href="#outputs">Outputs</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#projects">Projects</a>
+    <a href="#people">People</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <!-- Hero -->
   <section class="hero" id="home">
@@ -1059,7 +1337,7 @@
       </div>
 
       <div class="area-grid" aria-label="Core research areas">
-        <a href="#outputs" class="area-card">
+        <button type="button" class="area-card" data-area-code="MM" style="text-align:left;color:inherit;font:inherit;">
           <div class="area-top">
             <span class="area-code">MM</span>
             <span class="area-index">Research Area 01</span>
@@ -1067,9 +1345,10 @@
           <div>
             <div class="area-name">Multimodal &amp; Generative AI</div>
             <div class="area-desc">Video QA, VLM, Korean RAG, sLLM, Generative AI Provenance &amp; Copyright Protection</div>
+            <div class="area-cta">Filter outputs ↗</div>
           </div>
-        </a>
-        <a href="#outputs" class="area-card">
+        </button>
+        <button type="button" class="area-card" data-area-code="AD" style="text-align:left;color:inherit;font:inherit;">
           <div class="area-top">
             <span class="area-code">AD</span>
             <span class="area-index">Research Area 02</span>
@@ -1077,9 +1356,10 @@
           <div>
             <div class="area-name">Autonomous Mobility &amp; UX</div>
             <div class="area-desc">Autonomous Simulation, Context-Aware In-Vehicle UX, NUI &amp; Voice Interfaces</div>
+            <div class="area-cta">Filter outputs ↗</div>
           </div>
-        </a>
-        <a href="#projects" class="area-card">
+        </button>
+        <button type="button" class="area-card" data-area-code="SA" style="text-align:left;color:inherit;font:inherit;">
           <div class="area-top">
             <span class="area-code">SA</span>
             <span class="area-index">Research Area 03</span>
@@ -1087,9 +1367,10 @@
           <div>
             <div class="area-name">Safety &amp; Anomaly Detection</div>
             <div class="area-desc">Wildfire LiDAR, Edge Vision, Water Quality, Smart Factory &amp; Disaster Monitoring</div>
+            <div class="area-cta">Filter projects ↗</div>
           </div>
-        </a>
-        <a href="#projects" class="area-card">
+        </button>
+        <button type="button" class="area-card" data-area-code="IA" style="text-align:left;color:inherit;font:inherit;">
           <div class="area-top">
             <span class="area-code">IA</span>
             <span class="area-index">Research Area 04</span>
@@ -1097,8 +1378,9 @@
           <div>
             <div class="area-name">Inclusive &amp; Human-Centered AI</div>
             <div class="area-desc">Assistive AR Navigation, Accessibility Data, Smart Aging &amp; Fall Sensing</div>
+            <div class="area-cta">Filter projects ↗</div>
           </div>
-        </a>
+        </button>
       </div>
     </div>
   </section>
@@ -1208,6 +1490,13 @@
         <input type="search" class="search-input" id="outputSearch" placeholder="Search title, venue, or year…" aria-label="Search research outputs">
       </div>
 
+      <div class="active-area-bar" id="outputAreaBar">
+        <span class="active-area-pill">
+          <span id="outputAreaLabel"></span>
+          <button type="button" class="active-area-clear" id="outputAreaClear" aria-label="Clear research area filter">×</button>
+        </span>
+      </div>
+
       <div class="data-list" id="outputList">
         <div class="empty-note">Loading research outputs…</div>
       </div>
@@ -1231,12 +1520,29 @@
       </div>
 
       <div class="controls">
-        <div class="filter-chips" role="tablist" aria-label="Filter projects">
-          <button type="button" class="chip active" data-proj-filter="all" id="projChipAll">All</button>
-          <button type="button" class="chip" data-proj-filter="ongoing" id="projChipOngoing">Ongoing</button>
-          <button type="button" class="chip" data-proj-filter="finished" id="projChipFinished">Finished</button>
+        <div class="filter-group-row">
+          <div class="filter-chips" role="tablist" aria-label="Filter projects by status">
+            <button type="button" class="chip active" data-proj-filter="all" id="projChipAll">All</button>
+            <button type="button" class="chip" data-proj-filter="ongoing" id="projChipOngoing">Ongoing</button>
+            <button type="button" class="chip" data-proj-filter="finished" id="projChipFinished">Finished</button>
+          </div>
+          <div class="filter-group-row" id="projRoleFilters" style="display:none;">
+            <span class="filter-divider" aria-hidden="true"></span>
+            <div class="filter-chips" role="tablist" aria-label="Filter projects by role">
+              <button type="button" class="chip active" data-proj-role="all" id="projRoleAll">All Roles</button>
+              <button type="button" class="chip" data-proj-role="pi" id="projRolePi">PI</button>
+              <button type="button" class="chip" data-proj-role="co" id="projRoleCo">Co-I</button>
+            </div>
+          </div>
         </div>
-        <input type="search" class="search-input" id="projectSearch" placeholder="Search project title or agency…" aria-label="Search projects">
+        <input type="search" class="search-input" id="projectSearch" placeholder="Search project title, agency, or role…" aria-label="Search projects">
+      </div>
+
+      <div class="active-area-bar" id="projectAreaBar">
+        <span class="active-area-pill">
+          <span id="projectAreaLabel"></span>
+          <button type="button" class="active-area-clear" id="projectAreaClear" aria-label="Clear research area filter">×</button>
+        </span>
       </div>
 
       <div class="data-list" id="projectList">
@@ -1251,7 +1557,7 @@
       <p class="eyebrow">Research Team</p>
       <h2 class="section-title">People</h2>
       <p class="section-desc">
-        Meet the researchers and alumni of the Data Science Laboratory at AICT. Hover over a member card to view profile links when available.
+        Meet the researchers and alumni of the Data Science Laboratory at AICT. Click any member card to view their profile and links.
       </p>
 
       <div class="people-grid" id="peopleGrid">
@@ -1307,17 +1613,17 @@
           © 2026 Data Science Laboratory · Advanced Institute of Convergence Technology (AICT)
         </div>
       </div>
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#news">News</a>
-        <a href="#outputs">Outputs</a>
-        <a href="#highlights">Highlights</a>
-        <a href="#projects">Projects</a>
-        <a href="#people">People</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <div class="footer-updated" id="footerUpdated"></div>
     </div>
   </footer>
+
+  <!-- Member Profile Popup Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close profile dialog">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
   <script src="config.js"></script>
   <script>
@@ -1328,11 +1634,38 @@
       alumni: [],
       outputFilter: "all",
       outputQuery: "",
+      outputArea: "",
       outputExpanded: false,
       projectFilter: "all",
+      projectRoleFilter: "all",
       projectQuery: "",
+      projectArea: "",
       loaded: false,
+      loadError: false,
       loadMessage: "Loading data from Google Sheets…"
+    };
+
+    const AREA_DEFS = {
+      MM: {
+        label: "Multimodal & Generative AI",
+        target: "#outputs",
+        pattern: /video|vlm|llm|sllm|rag|multimodal|멀티모달|생성형|저작권|provenance|language|문서|qa|mbti|개인화|표 구조|이미지|vision language/i
+      },
+      AD: {
+        label: "Autonomous Mobility & UX",
+        target: "#outputs",
+        pattern: /자율주행|자율 주행|모빌리티|차량|탑승자|nui|ux|음성 인터페이스|시뮬레이션|도로|주행|이동통신|voice|mobility|autonomous|in-vehicle/i
+      },
+      SA: {
+        label: "Safety & Anomaly Detection",
+        target: "#projects",
+        pattern: /산불|라이다|lidar|수돗물|재난|스마트\s*팩토리|공장|오인사격|항만|노후화|공기질|공기정화|하중|잭서포트|포말|부유선별|위험|안전|monitoring|edge|yolo|wildfire/i
+      },
+      IA: {
+        label: "Inclusive & Human-Centered AI",
+        target: "#projects",
+        pattern: /장애인|시각장애|보행|이동약자|접근성|경로 계획|에이징|일상생활|낙상|ar\s*글래스|assistive|accessibility|aging|inclusive/i
+      }
     };
 
     const OUTPUT_PAGE_SIZE = 12;
@@ -1399,6 +1732,19 @@
       const end = normalizeDateSort(parts[1] || parts[0]);
       const start = normalizeDateSort(parts[0]);
       return end * 1000000 + start;
+    }
+
+    function classifyProjectRole(p) {
+      const raw = String(p.role || p.type || p["역할"] || p["구분"] || "").trim();
+      if (!raw) return null;
+      const lower = raw.toLowerCase();
+      if (/^(pi|principal\s*investigator|lead)$|연구\s*책임|책임\s*연구원|책임|주관|총괄/.test(lower)) {
+        return { key: "pi", label: "PI", cls: "pi", search: "pi principal investigator 연구책임자 책임 주관 총괄" };
+      }
+      if (/co[\s\-]?(i|pi)|참여|공동|researcher|participant|member/.test(lower)) {
+        return { key: "co", label: "Co-I", cls: "co", search: "co-i co-pi 참여 참여연구원 공동 researcher" };
+      }
+      return { key: "other", label: raw, cls: "co", search: lower };
     }
 
     function classifyOutput(rawCat) {
@@ -1470,6 +1816,10 @@
     function renderNews() {
       const el = document.getElementById("newsCarousel");
       const items = sortedOutputs();
+      if (!STATE.loaded && !STATE.loadError) {
+        el.innerHTML = Array(4).fill('<div class="skel skel-news-card"></div>').join("");
+        return;
+      }
       if (!items.length) {
         el.innerHTML = `<div class="empty-note">${esc(STATE.loaded ? "No highlights available yet." : STATE.loadMessage)}</div>`;
         return;
@@ -1565,20 +1915,34 @@
       document.getElementById("outChipPatent").textContent = `Patents (${cPatent})`;
       document.getElementById("outChipAward").textContent = `Awards (${cAward})`;
 
+      if (!STATE.loaded && !STATE.loadError) {
+        list.innerHTML = Array(5).fill('<div class="skel skel-row"></div>').join("");
+        moreWrap.style.display = "none";
+        return;
+      }
+
       if (!all.length) {
         list.innerHTML = `<div class="empty-note">${esc(STATE.loaded ? "No research outputs found." : STATE.loadMessage)}</div>`;
         moreWrap.style.display = "none";
         return;
       }
 
+      const areaBar = document.getElementById("outputAreaBar");
+      const areaLabel = document.getElementById("outputAreaLabel");
+      if (STATE.outputArea && AREA_DEFS[STATE.outputArea]) {
+        areaBar.classList.add("visible");
+        areaLabel.textContent = `Area: ${AREA_DEFS[STATE.outputArea].label}`;
+      } else {
+        areaBar.classList.remove("visible");
+      }
+
       const q = STATE.outputQuery.toLowerCase();
       const filtered = all.filter(item => {
         const meta = classifyOutput(item.category);
         if (STATE.outputFilter !== "all" && meta.group !== STATE.outputFilter) return false;
-        if (q) {
-          const hay = `${item.title} ${item.summary} ${item.date} ${item.category} ${meta.label}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        const hay = `${item.title} ${item.summary} ${item.date} ${item.category} ${meta.label}`;
+        if (STATE.outputArea && AREA_DEFS[STATE.outputArea] && !AREA_DEFS[STATE.outputArea].pattern.test(hay)) return false;
+        if (q && !hay.toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -1625,24 +1989,53 @@
       const all = [...STATE.projects].sort((a, b) => projectSortKey(b.period) - projectSortKey(a.period));
       const ongoingCount = all.filter(p => String(p.status || "").toLowerCase() === "ongoing").length;
       const finishedCount = all.filter(p => String(p.status || "").toLowerCase() === "finished").length;
+      const piCount = all.filter(p => { const r = classifyProjectRole(p); return r && r.key === "pi"; }).length;
+      const coCount = all.filter(p => { const r = classifyProjectRole(p); return r && r.key === "co"; }).length;
 
       document.getElementById("projChipAll").textContent = `All (${all.length})`;
       document.getElementById("projChipOngoing").textContent = `Ongoing (${ongoingCount})`;
       document.getElementById("projChipFinished").textContent = `Finished (${finishedCount})`;
+
+      const roleWrap = document.getElementById("projRoleFilters");
+      if (piCount + coCount > 0) {
+        roleWrap.style.display = "flex";
+        document.getElementById("projRoleAll").textContent = "All Roles";
+        document.getElementById("projRolePi").textContent = `PI (${piCount})`;
+        document.getElementById("projRoleCo").textContent = `Co-I (${coCount})`;
+      } else {
+        roleWrap.style.display = "none";
+      }
+
+      if (!STATE.loaded && !STATE.loadError) {
+        list.innerHTML = Array(5).fill('<div class="skel skel-row"></div>').join("");
+        return;
+      }
 
       if (!all.length) {
         list.innerHTML = `<div class="empty-note">${esc(STATE.loaded ? "No projects found." : STATE.loadMessage)}</div>`;
         return;
       }
 
+      const areaBar = document.getElementById("projectAreaBar");
+      const areaLabel = document.getElementById("projectAreaLabel");
+      if (STATE.projectArea && AREA_DEFS[STATE.projectArea]) {
+        areaBar.classList.add("visible");
+        areaLabel.textContent = `Area: ${AREA_DEFS[STATE.projectArea].label}`;
+      } else {
+        areaBar.classList.remove("visible");
+      }
+
       const q = STATE.projectQuery.toLowerCase();
       const filtered = all.filter(p => {
         const st = String(p.status || "").toLowerCase();
         if (STATE.projectFilter !== "all" && st !== STATE.projectFilter) return false;
-        if (q) {
-          const hay = `${p.title} ${p.funding} ${p.period} ${p.status}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+        const roleInfo = classifyProjectRole(p);
+        if (STATE.projectRoleFilter !== "all") {
+          if (!roleInfo || roleInfo.key !== STATE.projectRoleFilter) return false;
         }
+        const hay = `${p.title} ${p.funding} ${p.period} ${p.status} ${roleInfo ? roleInfo.search : ""}`;
+        if (STATE.projectArea && AREA_DEFS[STATE.projectArea] && !AREA_DEFS[STATE.projectArea].pattern.test(hay)) return false;
+        if (q && !hay.toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -1653,9 +2046,13 @@
 
       list.innerHTML = filtered.map(p => {
         const isOngoing = String(p.status || "").toLowerCase() === "ongoing";
+        const roleInfo = classifyProjectRole(p);
+        const roleBadge = roleInfo
+          ? `<span class="project-role-badge ${esc(roleInfo.cls)}" title="${roleInfo.key === "pi" ? "Principal Investigator" : roleInfo.key === "co" ? "Co-Investigator / Participant" : esc(roleInfo.label)}">${esc(roleInfo.label)}</span>`
+          : "";
         return `
           <article class="project-row">
-            <div class="project-title">${esc(p.title)}</div>
+            <div class="project-title">${roleBadge}${esc(p.title)}</div>
             <div class="project-period">${esc(formatPeriod(p.period))}</div>
             <div class="project-funding">${esc(p.funding)}</div>
             <span class="status-badge ${isOngoing ? "ongoing" : ""}">${isOngoing ? "Ongoing" : "Finished"}</span>
@@ -1677,42 +2074,112 @@
         .filter(c => c.url);
     }
 
-    function renderPersonCard(person, isAlumni) {
+    function renderPersonCard(person, idx, isAlumni) {
       const imgPath = normalizeAssetPath(person.img || person.image);
       const links = buildProfileLinks(person);
-      const hasLinks = links.length > 0;
-      const overlay = hasLinks ? `
-        <div class="person-overlay">
-          <div class="person-overlay-name">${esc(person.name)}</div>
-          <div class="person-links-row">
-            ${links.map(l => `
-              <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="profile-icon-btn" title="${esc(l.label)}" aria-label="${esc(person.name)} ${esc(l.label)}">
-                ${l.icon}
-              </a>
-            `).join("")}
-          </div>
-        </div>
-      ` : "";
+      const hasExtra = links.length > 0 || Boolean(person.bio || person.affiliation || person.interests || person.research);
+      const roleLabel = isAlumni ? "Alumni" : (person.role || "Member");
       return `
-        <article class="person-card ${isAlumni ? "alumni-card" : ""} ${hasLinks ? "has-links" : ""}">
+        <article class="person-card ${isAlumni ? "alumni-card" : ""}" role="button" tabindex="0" data-person-kind="${isAlumni ? "alumni" : "people"}" data-person-idx="${idx}" aria-label="View profile of ${esc(person.name)} (${esc(roleLabel)})">
+          ${hasExtra ? `<span class="person-card-hint" aria-hidden="true">↗</span>` : ""}
           ${imgPath ? `<img src="${esc(imgPath)}" alt="${esc(person.name)}" class="person-avatar" loading="lazy">` : ""}
           ${!isAlumni && person.role ? `<div class="person-role">${esc(person.role)}</div>` : ""}
           <div class="person-name">${esc(person.name)}</div>
           ${person.since ? `<div class="person-since">${esc(person.since)}</div>` : ""}
-          ${overlay}
         </article>
       `;
+    }
+
+    function openProfileModal(kind, idx) {
+      const list = kind === "alumni" ? STATE.alumni : STATE.people;
+      const person = list[idx];
+      if (!person) return;
+      const isAlumni = kind === "alumni";
+      const imgPath = normalizeAssetPath(person.img || person.image);
+      const links = buildProfileLinks(person);
+      const affiliation = person.affiliation || person.org || "";
+      const bio = person.bio || person.about || person.description || "";
+      const rawInterests = person.interests || person.research || person.keywords || "";
+      const tags = rawInterests ? rawInterests.split(/[,;/]/).map(s => s.trim()).filter(Boolean) : [];
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="modal-head">
+          ${imgPath ? `<img src="${esc(imgPath)}" alt="${esc(person.name)}" class="modal-avatar">` : ""}
+          <div>
+            <div class="modal-role">${esc(isAlumni ? "Alumni" : (person.role || "Researcher"))}</div>
+            <h3 class="modal-name" id="modalName">${esc(person.name)}</h3>
+            ${person.since ? `<div class="modal-period">${esc(person.since)}</div>` : ""}
+          </div>
+        </div>
+        ${affiliation ? `
+          <div class="modal-section">
+            <div class="modal-label">Affiliation</div>
+            <div class="modal-text">${esc(affiliation)}</div>
+          </div>
+        ` : ""}
+        ${bio ? `
+          <div class="modal-section">
+            <div class="modal-label">Biography</div>
+            <div class="modal-text">${esc(bio)}</div>
+          </div>
+        ` : ""}
+        ${tags.length ? `
+          <div class="modal-section">
+            <div class="modal-label">Research Interests</div>
+            <div class="modal-tags">${tags.map(t => `<span class="modal-tag">${esc(t)}</span>`).join("")}</div>
+          </div>
+        ` : ""}
+        <div class="modal-section">
+          <div class="modal-label">Links &amp; Contact</div>
+          ${links.length
+            ? `<div class="modal-links">
+                ${links.map(l => `
+                  <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="modal-link-btn">
+                    ${l.icon}<span>${esc(l.label)}</span>
+                  </a>
+                `).join("")}
+              </div>`
+            : `<div class="modal-empty-links">No external profile links added yet.</div>`}
+        </div>
+      `;
+      document.getElementById("profileModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
     function renderPeople() {
       const pGrid = document.getElementById("peopleGrid");
       const aGrid = document.getElementById("alumniGrid");
+      if (!STATE.loaded && !STATE.loadError) {
+        pGrid.innerHTML = Array(6).fill('<div class="skel skel-person"></div>').join("");
+        aGrid.innerHTML = Array(6).fill('<div class="skel skel-person-sm"></div>').join("");
+        return;
+      }
       pGrid.innerHTML = STATE.people.length
-        ? STATE.people.map(p => renderPersonCard(p, false)).join("")
+        ? STATE.people.map((p, i) => renderPersonCard(p, i, false)).join("")
         : `<div class="empty-note">${esc(STATE.loaded ? "No team members listed." : STATE.loadMessage)}</div>`;
       aGrid.innerHTML = STATE.alumni.length
-        ? STATE.alumni.map(a => renderPersonCard(a, true)).join("")
+        ? STATE.alumni.map((a, i) => renderPersonCard(a, i, true)).join("")
         : `<div class="empty-note">${esc(STATE.loaded ? "No alumni listed." : STATE.loadMessage)}</div>`;
+    }
+
+    function renderLastUpdated() {
+      const el = document.getElementById("footerUpdated");
+      if (!el) return;
+      if (!STATE.loaded) { el.textContent = ""; return; }
+      let maxNum = 0;
+      STATE.news.forEach(item => {
+        const n = normalizeDateSort(item.date);
+        if (n > maxNum) maxNum = n;
+      });
+      if (!maxNum) { el.textContent = ""; return; }
+      const y = Math.floor(maxNum / 100);
+      const m = String(maxNum % 100).padStart(2, "0");
+      el.textContent = `Last updated: ${y}.${m}`;
     }
 
     function renderAll() {
@@ -1721,6 +2188,7 @@
       renderOutputs();
       renderProjects();
       renderPeople();
+      renderLastUpdated();
     }
 
     /* Filter & Search Events */
@@ -1750,15 +2218,94 @@
         renderProjects();
       });
     });
+    document.querySelectorAll("[data-proj-role]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-proj-role]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        STATE.projectRoleFilter = btn.dataset.projRole;
+        renderProjects();
+      });
+    });
     document.getElementById("projectSearch").addEventListener("input", e => {
       STATE.projectQuery = e.target.value.trim();
       renderProjects();
     });
 
-    /* Topbar Scroll State + Scroll-Spy */
+    /* Research Area Card -> Filter Integration */
+    document.querySelectorAll("[data-area-code]").forEach(card => {
+      card.addEventListener("click", () => {
+        const code = card.dataset.areaCode;
+        const def = AREA_DEFS[code];
+        if (!def) return;
+        if (def.target === "#outputs") {
+          STATE.outputArea = code;
+          STATE.outputFilter = "all";
+          STATE.outputQuery = "";
+          STATE.outputExpanded = true;
+          document.getElementById("outputSearch").value = "";
+          document.querySelectorAll("[data-out-filter]").forEach(b => b.classList.toggle("active", b.dataset.outFilter === "all"));
+          renderOutputs();
+        } else {
+          STATE.projectArea = code;
+          STATE.projectFilter = "all";
+          STATE.projectRoleFilter = "all";
+          STATE.projectQuery = "";
+          document.getElementById("projectSearch").value = "";
+          document.querySelectorAll("[data-proj-filter]").forEach(b => b.classList.toggle("active", b.dataset.projFilter === "all"));
+          document.querySelectorAll("[data-proj-role]").forEach(b => b.classList.toggle("active", b.dataset.projRole === "all"));
+          renderProjects();
+        }
+        const target = document.querySelector(def.target);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("outputAreaClear").addEventListener("click", () => {
+      STATE.outputArea = "";
+      STATE.outputExpanded = false;
+      renderOutputs();
+    });
+    document.getElementById("projectAreaClear").addEventListener("click", () => {
+      STATE.projectArea = "";
+      renderProjects();
+    });
+
+    /* Profile Modal Events */
+    document.addEventListener("click", e => {
+      const card = e.target.closest("[data-person-kind]");
+      if (card) openProfileModal(card.dataset.personKind, Number(card.dataset.personIdx));
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeProfileModal();
+        closeMobileMenu();
+      } else if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-person-kind]")) {
+        e.preventDefault();
+        openProfileModal(e.target.dataset.personKind, Number(e.target.dataset.personIdx));
+      }
+    });
+    document.getElementById("modalCloseBtn").addEventListener("click", closeProfileModal);
+    document.getElementById("profileModal").addEventListener("click", e => {
+      if (e.target.id === "profileModal") closeProfileModal();
+    });
+
+    /* Topbar Scroll State + Scroll-Spy + Mobile Hamburger */
     const topbar = document.getElementById("topbar");
-    const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
-    const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#'], .mobile-menu a[href^='#']"));
+    const desktopLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+    const sections = desktopLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMobileMenu));
 
     function updateScrollUI() {
       topbar.classList.toggle("scrolled", window.scrollY > 40);
@@ -1883,6 +2430,7 @@
         renderAll();
       } catch (err) {
         console.error("Failed to load Google Sheets:", err);
+        STATE.loadError = true;
         STATE.loadMessage = "Could not load Google Sheets data. Please check sheet sharing settings.";
         renderAll();
       }
