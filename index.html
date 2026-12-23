@@ -1,148 +1,1479 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="ko" data-wide>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>데이터과학 연구실 | Data Science Lab</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    
-    <style>
-        /* 커스텀 CSS */
-        body {
-            font-family: 'Noto Sans KR', sans-serif;
-            scroll-behavior: smooth;
-        }
-        .hero-section {
-            background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
-            color: white;
-            padding: 100px 0;
-            text-align: center;
-        }
-        .section-padding {
-            padding: 80px 0;
-        }
-        .bg-light-gray {
-            background-color: #f8f9fa;
-        }
-        .card {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        footer {
-            background-color: #212529;
-            color: #adb5bd;
-            padding: 40px 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>차세대융합기술연구원 데이터사이언스랩</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600;700&family=Hahmlet:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /*
+    Look exploration (three directions):
+    1. AICT glass-and-limestone academic campus portal (pale sky, warm stone #dcd9ce, editorial ivory #f6f5f1, crisp serif display, frosted-glass research tiles over building facade) -> chosen, directly mirrors https://ajouaigroup.github.io/ as requested.
+    2. Dark terminal telemetry dashboard (black, cyan gridlines) -> rejected, clashes with AAIG editorial feel.
+    3. Print lab monograph booklet (sepia, textured paper) -> rejected, loses AAIG's crisp architectural hero and frosted tiles.
+  */
+
+  :root {
+    --ivory: #f6f5f1;
+    --stone: #dcd9ce;
+    --stone-line: #b9b5a6;
+    --ink: #111318;
+    --ink-2: #383c45;
+    --muted: #62666e;
+    --hairline: rgba(17, 19, 24, 0.14);
+    --hairline-strong: rgba(17, 19, 24, 0.72);
+    --glass-bg: rgba(244, 243, 239, 0.56);
+    --glass-bg-hover: rgba(255, 255, 255, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.62);
+    --accent: #1d4ed8;
+    --ongoing-bg: #111318;
+    --ongoing-fg: #f6f5f1;
+    --font-serif: "Bodoni Moda", "Hahmlet", "Times New Roman", Georgia, serif;
+    --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --maxw: 1280px;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* ── Top Navigation (transparent white over dark hero, frosted ivory on scroll) ── */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding-top: env(safe-area-inset-top);
+    transition: background-color 0.24s ease, border-color 0.24s ease, backdrop-filter 0.24s ease;
+    border-bottom: 1px solid transparent;
+    background: linear-gradient(180deg, rgba(7, 16, 31, 0.56) 0%, rgba(7, 16, 31, 0) 100%);
+  }
+
+  .topbar.scrolled {
+    background: rgba(246, 245, 241, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: var(--hairline);
+  }
+
+  .topbar-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 12px clamp(16px, 3vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    min-height: 44px;
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    filter: drop-shadow(0 1px 2px rgba(7, 16, 31, 0.28));
+  }
+
+  .topbar.scrolled .brand img {
+    filter: drop-shadow(0 1px 1px rgba(17, 19, 24, 0.14));
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.08;
+  }
+
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    transition: color 0.24s ease;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: rgba(246, 245, 241, 0.80);
+    font-weight: 500;
+    transition: color 0.24s ease;
+  }
+
+  .topbar.scrolled .brand-title {
+    color: var(--ink);
+  }
+
+  .topbar.scrolled .brand-sub {
+    color: var(--ink-2);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.90);
+    white-space: nowrap;
+    padding: 10px 2px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.18s ease, color 0.24s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+  }
+
+  .topbar.scrolled .nav-links a {
+    color: var(--ink);
+  }
+
+  .topbar.scrolled .nav-links a:hover,
+  .topbar.scrolled .nav-links a.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  /* ── Hero Section (Nighttime AICT video + white serif + dark frosted glass grid) ── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    min-height: max(680px, 92vh);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: #07101f url("hero/poster-desktop.webp") center/cover no-repeat;
+  }
+
+  .hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      background-image: url("hero/poster-mobile.webp");
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero video {
+      display: none;
+    }
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(96deg, rgba(7, 16, 31, 0.80) 0%, rgba(7, 16, 31, 0.54) 42%, rgba(7, 16, 31, 0.26) 76%, rgba(7, 16, 31, 0.42) 100%),
+      linear-gradient(180deg, rgba(7, 16, 31, 0.48) 0%, rgba(7, 16, 31, 0.08) 28%, rgba(7, 16, 31, 0.22) 72%, rgba(7, 16, 31, 0.68) 100%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(92px, 12vh, 130px) clamp(16px, 3vw, 40px) clamp(28px, 5vh, 52px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: end;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(44px, 6.2vw, 82px);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.028em;
+    color: #ffffff;
+    text-shadow: 0 4px 28px rgba(7, 16, 31, 0.45);
+  }
+
+  .hero-title span {
+    display: block;
+  }
+
+  .hero-affil {
+    margin: 18px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgba(246, 245, 241, 0.86);
+  }
+
+  .hero-lead {
+    margin: 12px 0 0;
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(246, 245, 241, 0.88);
+  }
+
+  .hero-actions {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .btn-outline:hover {
+    background: #ffffff;
+    color: #0b1220;
+    border-color: #ffffff;
+  }
+
+  /* 2x2 Frosted Glass Research Grid (dark translucent over night facade) */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .pillar-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 172px;
+    padding: 18px 18px 16px;
+    border-radius: 8px;
+    background: rgba(11, 20, 36, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-2px);
+    background: rgba(17, 30, 52, 0.78);
+    border-color: rgba(255, 255, 255, 0.58);
+  }
+
+  .pillar-code {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  .pillar-label {
+    margin: 10px 0 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(226, 232, 240, 0.76);
+    letter-spacing: 0.02em;
+  }
+
+  .pillar-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.24;
+    color: #ffffff;
+  }
+
+  .pillar-tags {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12.5px;
+    line-height: 1.42;
+    color: rgba(226, 232, 240, 0.86);
+  }
+
+  /* ── Shared Section Shell ── */
+  .section {
+    padding: clamp(48px, 7vw, 88px) clamp(16px, 3vw, 40px);
+  }
+
+  .section.ivory {
+    background: var(--ivory);
+  }
+
+  .section.stone {
+    background: var(--stone);
+  }
+
+  .section-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .editorial-split {
+    display: grid;
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+
+  .section-kicker {
+    margin: 0 0 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .section-heading {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 4.4vw, 56px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .section-desc {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .section-action {
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .section-action:hover {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  /* ── News / Publications Carousel (AAIG dark photo-backed cards) ── */
+  .carousel-wrap {
+    position: relative;
+    min-width: 0;
+  }
+
+  .carousel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(280px, 340px);
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .news-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 300px;
+    padding: 24px 22px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #1a1e24;
+    color: #ffffff;
+    scroll-snap-align: start;
+    transition: transform 0.2s ease;
+  }
+
+  .news-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .news-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.52;
+  }
+
+  .news-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 17, 22, 0.22) 0%, rgba(14, 17, 22, 0.88) 76%);
+  }
+
+  .news-card-body {
+    position: relative;
+    z-index: 2;
+  }
+
+  .news-meta {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.80);
+  }
+
+  .news-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.28;
+    color: #ffffff;
+  }
+
+  .news-foot {
+    margin: 12px 0 0;
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  /* ── Highlight Stat Grid (AAIG warm stone section) ── */
+  .stat-area {
+    min-width: 0;
+  }
+
+  .stat-big {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: clamp(64px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+
+  .stat-unit {
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--stone-line);
+    border-left: 1px solid var(--stone-line);
+  }
+
+  .stat-cell {
+    padding: 18px 18px 20px;
+    border-right: 1px solid var(--stone-line);
+    border-bottom: 1px solid var(--stone-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: transparent;
+  }
+
+  .stat-cell.lead {
+    border-top: 2px solid var(--ink);
+    margin-top: -1px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .stat-val {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .legacy-note {
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  /* ── Projects Archive ── */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 28px 0 18px;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--hairline-strong);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .chip.active {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .search-input {
+    min-height: 44px;
+    min-width: 220px;
+    flex: 1;
+    max-width: 320px;
+    padding: 0 14px;
+    border: 1px solid var(--hairline);
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .search-input:focus {
+    outline: 2px solid rgba(17, 19, 24, 0.25);
+    border-color: var(--ink);
+  }
+
+  .project-list {
+    border-top: 1px solid var(--hairline-strong);
+  }
+
+  .project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px 130px 92px;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 6px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .project-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .project-meta-cell {
+    font-size: 13px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--ink);
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  .status-badge.ongoing {
+    background: var(--ongoing-bg);
+    color: var(--ongoing-fg);
+  }
+
+  .status-badge.finished {
+    background: transparent;
+    color: var(--ink-2);
+    border-color: var(--hairline);
+  }
+
+  /* ── People Grid ── */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .person-card {
+    background: rgba(246, 245, 241, 0.72);
+    border: 1px solid var(--stone-line);
+    padding: 18px 14px 16px;
+    text-align: center;
+  }
+
+  .person-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--ivory);
+    border: 1px solid var(--hairline);
+    display: block;
+    margin: 0 auto 12px;
+  }
+
+  .person-role {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .person-name {
+    margin: 4px 0 2px;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .person-since {
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .sub-heading {
+    margin: 40px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--stone-line);
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .alumni-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .alumni-card {
+    padding: 14px 10px;
+    border: 1px solid var(--stone-line);
+    background: rgba(246, 245, 241, 0.42);
+    text-align: center;
+  }
+
+  .alumni-card .person-avatar {
+    width: 58px;
+    height: 58px;
+    filter: grayscale(25%);
+    margin-bottom: 8px;
+  }
+
+  .alumni-card .person-name {
+    font-size: 16px;
+  }
+
+  /* ── Position / Contact ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .contact-box {
+    border-top: 2px solid var(--ink);
+    padding-top: 18px;
+  }
+
+  .contact-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .contact-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .contact-value {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .copy-feedback {
+    font-size: 12px;
+    color: var(--accent);
+    margin-left: 8px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .copy-feedback.show {
+    opacity: 1;
+  }
+
+  .aict-logo-contact {
+    display: block;
+    height: 28px;
+    width: auto;
+    margin-bottom: 8px;
+    object-fit: contain;
+  }
+
+  .footer-ci-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 7px 12px;
+    margin-bottom: 12px;
+  }
+
+  .footer-ci-badge img {
+    display: block;
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: #14161a;
+    color: rgba(246, 245, 241, 0.78);
+    padding: 36px clamp(16px, 3vw, 40px) calc(36px + env(safe-area-inset-bottom));
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .footer-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .footer-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: rgba(246, 245, 241, 0.9);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 960px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+      padding-top: 96px;
+    }
+
+    .editorial-split,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 12px;
+    }
+
+    .project-period,
+    .project-funding {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .brand-sub {
+      display: none;
+    }
+
+    .pillar-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pillar-card {
+      min-height: 140px;
+    }
+
+    .stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-input {
+      max-width: none;
+      width: 100%;
+    }
+
+    .carousel {
+      grid-auto-columns: 82%;
+    }
+  }
+</style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold text-primary" href="#">Data Science Lab</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home">
+      <img src="dslab.png" alt="DSLab logo">
+      <div class="brand-text">
+        <span class="brand-title">DSLab</span>
+        <span class="brand-sub">AICT Data Science Lab</span>
+      </div>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#news">News</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#projects">Projects</a>
+      <a href="#people">People</a>
+      <a href="#position">Contact</a>
     </nav>
+  </div>
+</header>
 
-    <section class="hero-section">
-        <div class="container">
-            <h1 class="display-4 fw-bold mb-4">데이터과학 연구실에 오신 것을 환영합니다</h1>
-            <p class="lead mb-5">차세대융합기술연구원 데이터과학 연구실은 빅데이터 분석과 인공지능을 통해 새로운 가치를 창출합니다.</p>
-            <a href="#research" class="btn btn-light btn-lg px-4 rounded-pill">연구 분야 알아보기</a>
+<!-- ── Hero ── -->
+<section class="hero" id="home">
+  <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="hero/poster-desktop.jpg" aria-hidden="true">
+    <source src="hero/hero-mobile.webm" type="video/webm" media="(max-width: 767px)">
+    <source src="hero/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
+    <source src="hero/hero-tablet.mp4" type="video/mp4" media="(max-width: 1199px)">
+    <source src="hero/hero-desktop.webm" type="video/webm">
+    <source src="hero/hero-desktop.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        <span>Data</span>
+        <span>Science</span>
+        <span>Laboratory</span>
+      </h1>
+      <p class="hero-affil">ADVANCED INSTITUTE OF CONVERGENCE TECHNOLOGY · AICT</p>
+      <p class="hero-lead">
+        A data-driven laboratory to learn, discover, and innovate for a better world.
+        차세대융합기술연구원 데이터사이언스랩의 연구 분야와 과제·구성원 아카이브입니다.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-outline" href="#projects">연구 과제 보기 ↗</a>
+        <a class="btn-outline" href="#people">구성원 보기</a>
+      </div>
+    </div>
+
+    <div class="pillar-grid" aria-label="Core research areas">
+      <a class="pillar-card" href="#projects" data-filter-jump="엣지">
+        <div>
+          <div class="pillar-code">EC</div>
+          <div class="pillar-label">Research Area 01</div>
+          <h2 class="pillar-title">Edge Computing</h2>
         </div>
-    </section>
+        <p class="pillar-tags">On-Device Intelligence, Data Sovereignty, Autonomous Systems</p>
+      </a>
+      <a class="pillar-card" href="#projects" data-filter-jump="데이터">
+        <div>
+          <div class="pillar-code">ID</div>
+          <div class="pillar-label">Research Area 02</div>
+          <h2 class="pillar-title">Infodemic</h2>
+        </div>
+        <p class="pillar-tags">Misinformation Detection, Network Analysis, Trustworthy AI</p>
+      </a>
+      <a class="pillar-card" href="#projects" data-filter-jump="스마트 에이징">
+        <div>
+          <div class="pillar-code">HC</div>
+          <div class="pillar-label">Research Area 03</div>
+          <h2 class="pillar-title">Health Care</h2>
+        </div>
+        <p class="pillar-tags">Smart Aging, Radar &amp; Vision Sensing, Human Health AI</p>
+      </a>
+      <a class="pillar-card" href="#projects" data-filter-jump="감시">
+        <div>
+          <div class="pillar-code">AD</div>
+          <div class="pillar-label">Research Area 04</div>
+          <h2 class="pillar-title">Anomaly Detection</h2>
+        </div>
+        <p class="pillar-tags">Wildfire LiDAR, Smart Factory, Disaster Safety Monitoring</p>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <section id="about" class="section-padding">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Data Science" class="img-fluid rounded shadow">
-                </div>
-                <div class="col-lg-6">
-                    <h2 class="fw-bold mb-4">About Us</h2>
-                    <p>우리 연구실은 방대한 양의 데이터를 수집, 분석, 시각화하여 사회적, 기술적 문제에 대한 데이터 기반의 해결책을 제시합니다.</p>
-                    <p>기계학습(Machine Learning), 딥러닝(Deep Learning), 자연어 처리(NLP), 그리고 대규모 데이터 분산 처리 기술을 중점적으로 연구하고 있으며, 다양한 산업 분야와의 융합 연구를 선도하고 있습니다.</p>
-                </div>
+<!-- ── News & Selected Papers ── -->
+<section class="section ivory" id="news">
+  <div class="section-inner">
+    <div class="editorial-split">
+      <div>
+        <p class="section-kicker">LATEST FROM DSLAB</p>
+        <h2 class="section-heading">News &amp; Papers</h2>
+        <p class="section-desc">
+          기존 <strong>www.bigdata.re.kr</strong> 기록과 공개 학술 DB(DBpia·earticle)에서 확인된 대표 논문·연구 소식입니다.
+        </p>
+        <a class="section-action" href="#position">업데이트·문의 ↗</a>
+      </div>
+      <div class="carousel-wrap">
+        <div class="carousel" id="newsCarousel" aria-label="DSLab news and publications">
+          <article class="news-card">
+            <img src="news-data.png" alt="연구실 홈페이지 리뉴얼">
+            <div class="news-card-body">
+              <p class="news-meta">DEC 2026 · RENEWAL DRAFT</p>
+              <h3 class="news-title">DSLab 새 홈페이지 리뉴얼 초안</h3>
+              <p class="news-foot">www.bigdata.re.kr의 과제 15건·구성원 12명 자료를 바탕으로 구성했습니다.</p>
             </div>
-        </div>
-    </section>
-
-    <section id="research" class="section-padding bg-light-gray">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="fw-bold">Research Areas</h2>
-                <p class="text-muted">주요 연구 분야 및 프로젝트</p>
+          </article>
+          <article class="news-card">
+            <img src="news-edge.png" alt="카메라와 레이다 낙상 감지 연구">
+            <div class="news-card-body">
+              <p class="news-meta">DEC 2023 · KSC 2023</p>
+              <h3 class="news-title">카메라와 레이다를 이용한 요양병원 내의 낙상 감지 시스템 개발</h3>
+              <p class="news-foot">김예빈, 이정현, 송규원 · 한국정보과학회 학술발표논문집</p>
             </div>
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="card h-100 p-4 text-center">
-                        <div class="display-4 text-primary mb-3"><i class="bi bi-bar-chart-fill"></i></div>
-                        <h4 class="fw-bold">Big Data Analytics</h4>
-                        <p class="text-muted">대규모 정형/비정형 데이터 마이닝 및 실시간 데이터 스트림 분석 기술 연구.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100 p-4 text-center">
-                        <div class="display-4 text-primary mb-3"><i class="bi bi-cpu-fill"></i></div>
-                        <h4 class="fw-bold">Applied AI</h4>
-                        <p class="text-muted">실제 산업 현장의 문제를 해결하기 위한 예측 모델 및 맞춤형 인공지능 알고리즘 개발.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card h-100 p-4 text-center">
-                        <div class="display-4 text-primary mb-3"><i class="bi bi-diagram-3-fill"></i></div>
-                        <h4 class="fw-bold">Data Visualization</h4>
-                        <p class="text-muted">복잡한 데이터의 패턴과 인사이트를 직관적으로 이해할 수 있는 시각화 기법 연구.</p>
-                    </div>
-                </div>
+          </article>
+          <article class="news-card">
+            <img src="news-data.png" alt="마이크로서비스 배포 기법">
+            <div class="news-card-body">
+              <p class="news-meta">MAY 2022 · 한국차세대컴퓨팅학회</p>
+              <h3 class="news-title">명세와 BCE 패턴을 활용한 컨테이너 기반 마이크로서비스 배포 기법</h3>
+              <p class="news-foot">송규원, 정진호, 정수민, 박준석, 염근혁 · 춘계학술대회</p>
             </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section-padding">
-        <div class="container text-center">
-            <h2 class="fw-bold mb-5">Contact Us</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <div class="d-flex justify-content-around flex-wrap">
-                        <div class="mb-4">
-                            <i class="bi bi-geo-alt-fill display-6 text-primary mb-2 d-block"></i>
-                            <h5 class="fw-bold">Address</h5>
-                            <p class="text-muted mb-0">경기도 수원시 영통구 광교로 145<br>차세대융합기술연구원</p>
-                        </div>
-                        <div class="mb-4">
-                            <i class="bi bi-envelope-fill display-6 text-primary mb-2 d-block"></i>
-                            <h5 class="fw-bold">Email</h5>
-                            <p class="text-muted mb-0"><a href="mailto:g@bigdata.re.kr" class="text-decoration-none text-muted">g@bigdata.re.kr</a></p>
-                        </div>
-                    </div>
-                </div>
+          </article>
+          <article class="news-card">
+            <img src="news-edge.png" alt="학술논문 메타데이터 연구">
+            <div class="news-card-body">
+              <p class="news-meta">DEC 2020 · KSC 2020</p>
+              <h3 class="news-title">학술논문의 메타데이터 분석을 통한 연구자 관계성 분석</h3>
+              <p class="news-foot">임윤정, 송규원, 박혜원, 조민상, 박병현, 정현준 · 학술 인적 네트워크 연구</p>
             </div>
+          </article>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <footer class="text-center">
-        <div class="container">
-            <p class="mb-0">&copy; 2026 Data Science Lab, Advanced Institute of Convergence Technology. All rights reserved.</p>
-            <p class="small mt-2"><a href="http://www.bigdata.re.kr" class="text-secondary text-decoration-none" target="_blank">www.bigdata.re.kr</a></p>
+<!-- ── Research Output Snapshot ── -->
+<section class="section stone" id="highlights">
+  <div class="section-inner">
+    <div class="editorial-split">
+      <div>
+        <p class="section-kicker">DSLAB RESEARCH ARCHIVE</p>
+        <h2 class="section-heading">Research<br>At a Glance</h2>
+        <p class="section-desc">
+          기존 홈페이지에 등재된 정부·산업체 R&amp;D 과제와 연구실 구성원 현황입니다.
+        </p>
+        <p class="legacy-note">
+          * 기존 사이트(2024년 업데이트 기준)의 상태를 그대로 옮겼으며, 2024~2026년 종료 과제 여부 및 신규 인원 반영이 필요합니다.
+        </p>
+      </div>
+      <div class="stat-area">
+        <div class="stat-big">
+          <span class="stat-num" id="statTotal">15</span>
+          <span class="stat-unit">R&amp;D projects</span>
         </div>
-    </footer>
+        <div class="stat-grid" id="statGrid">
+          <div class="stat-cell lead">
+            <span class="stat-label">Ongoing (기존 표기)</span>
+            <span class="stat-val">7</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Finished</span>
+            <span class="stat-val">8</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Members</span>
+            <span class="stat-val">7</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">행정안전부</span>
+            <span class="stat-val">4</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">과기정통부</span>
+            <span class="stat-val">3</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">해양수산부</span>
+            <span class="stat-val">3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- ── Projects ── -->
+<section class="section ivory" id="projects">
+  <div class="section-inner">
+    <p class="section-kicker">R&amp;D PROJECTS</p>
+    <h2 class="section-heading">Projects</h2>
+    <p class="section-desc">
+      기존 사이트 오탈자(산업통상자원부·과학기술정보통신부)를 바로잡아 정리한 15건의 수행 과제입니다.
+    </p>
+
+    <div class="filter-bar">
+      <div class="chip-row" role="tablist" aria-label="Filter projects">
+        <button class="chip active" type="button" data-status="all" id="chipAll">All (15)</button>
+        <button class="chip" type="button" data-status="Ongoing" id="chipOngoing">Ongoing (7)</button>
+        <button class="chip" type="button" data-status="Finished" id="chipFinished">Finished (8)</button>
+      </div>
+      <input class="search-input" type="search" id="projectSearch" placeholder="과제명 또는 발주처 검색...">
+    </div>
+
+    <div class="project-list" id="projectList"></div>
+  </div>
+</section>
+
+<!-- ── People ── -->
+<section class="section stone" id="people">
+  <div class="section-inner">
+    <p class="section-kicker">RESEARCH TEAM</p>
+    <h2 class="section-heading">People</h2>
+    <p class="section-desc">
+      기존 <strong>www.bigdata.re.kr</strong>의 아바타 이미지를 그대로 연결해 구성한 연구진 목록입니다.
+    </p>
+
+    <div class="people-grid" id="memberGrid"></div>
+
+    <h3 class="sub-heading">Alumni</h3>
+    <div class="alumni-grid" id="alumniGrid"></div>
+  </div>
+</section>
+
+<!-- ── Position & Contact ── -->
+<section class="section ivory" id="position">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <p class="section-kicker">JOIN &amp; COLLABORATE</p>
+        <h2 class="section-heading">Position</h2>
+        <p class="section-desc" style="font-size: 16px; max-width: 44ch;">
+          An open opportunity: to explore, to collaborate, and to challenge yourself with creative and accomplished people.
+        </p>
+        <div class="hero-actions" style="margin-top: 24px;">
+          <a class="section-action" style="margin-top: 0;" href="https://www.bigdata.re.kr">기존 사이트 보기 ↗</a>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-item">
+          <div class="contact-label">ADDRESS</div>
+          <div class="contact-value">(16229) A1507, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">INSTITUTION</div>
+          <div class="contact-value">
+            <img class="aict-logo-contact" src="aict-logo.png" alt="차세대융합기술연구원 (AICT)">
+            차세대융합기술연구원 (AICT) 데이터사이언스랩
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">LEGACY SITE</div>
+          <div class="contact-value">
+            <a class="footer-link" style="color: var(--ink);" href="https://www.bigdata.re.kr">www.bigdata.re.kr ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-ci-badge">
+        <img src="aict-logo.png" alt="차세대융합기술연구원 (AICT)">
+      </div>
+      <div class="footer-brand">Data Science Laboratory</div>
+      (16229) A1507, 145 Gwanggyo-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Korea<br>
+      © 2026 Data Science Laboratory · Advanced Institute of Convergence Technology
+    </div>
+    <div>
+      Design inspired by <a class="footer-link" href="https://ajouaigroup.github.io/">AAIG (Ajou AI Group)</a><br>
+      Archive migrated from www.bigdata.re.kr
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  const FALLBACK_NEWS = [
+    { date: "2026-12", category: "RENEWAL DRAFT", title: "DSLab 새 홈페이지 리뉴얼 초안", summary: "www.bigdata.re.kr의 과제 15건·구성원 12명 자료를 바탕으로 구성했습니다.", image: "news-data.png", link: "" },
+    { date: "2023-12", category: "KSC 2023", title: "카메라와 레이다를 이용한 요양병원 내의 낙상 감지 시스템 개발", summary: "김예빈, 이정현, 송규원 · 한국정보과학회 학술발표논문집", image: "news-edge.png", link: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11705068" },
+    { date: "2022-05", category: "한국차세대컴퓨팅학회", title: "명세와 BCE 패턴을 활용한 컨테이너 기반 마이크로서비스 배포 기법", summary: "송규원, 정진호, 정수민, 박준석, 염근혁 · 춘계학술대회", image: "news-data.png", link: "" },
+    { date: "2020-12", category: "KSC 2020", title: "학술논문의 메타데이터 분석을 통한 연구자 관계성 분석", summary: "임윤정, 송규원, 박혜원, 조민상, 박병현, 정현준 · 학술 인적 네트워크 연구", image: "news-edge.png", link: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10529552" }
+  ];
+
+  const FALLBACK_PROJECTS = [
+    { title: "센서 및 IT 기술 융합을 통한 오인사격 방지 시스템 개발", period: "2023.05 ~ 2024.07", funding: "행정안전부", status: "Ongoing" },
+    { title: "라이다 기반 중장거리 산불 조기 감시 기술개발", period: "2023.04 ~ 2026.12", funding: "행정안전부", status: "Ongoing" },
+    { title: "산업현장 및 공공시설 내 공기질 향상을 위한 자율주행 기반 스마트 공기정화장치 및 안전관제 서비스 플랫폼 개발", period: "2022.12 ~ 2025.11", funding: "산업통상자원부", status: "Ongoing" },
+    { title: "XR 전방산업 선도형 핵심 광학 부품·모듈 시험제작 서비스 지원", period: "2022.05 ~ 2026.12", funding: "산업통상자원부", status: "Ongoing" },
+    { title: "시뮬레이션 평가기술개발", period: "2022.04 ~ 2025.12", funding: "해양수산부", status: "Ongoing" },
+    { title: "항만인프라 재해 및 노후화 관리기술 개발", period: "2021.04 ~ 2025.12", funding: "해양수산부", status: "Ongoing" },
+    { title: "엣지연계 도심형 자율주행 서비스 검증을 위한 테스트 시나리오 생성 및 멀티에이전트 기반 시뮬레이션 SW기술개발", period: "2021.04 ~ 2025.12", funding: "과학기술정보통신부", status: "Ongoing" },
+    { title: "스마트 팩토리 모니터링 시스템", period: "2021.04 ~ 2022.03", funding: "MSTECH", status: "Finished" },
+    { title: "공동주택용 실시간 수돗물 위험요소 진단 시스템 개발", period: "2020.12 ~ 2022.11", funding: "중소벤처기업부", status: "Finished" },
+    { title: "지역 사회재난 안전도 진단 지능형 플랫폼 개발", period: "2020.11 ~ 2022.07", funding: "행정안전부", status: "Finished" },
+    { title: "비대면 학술행사·컨퍼런스 전주기 운영 SW 플랫폼 기술개발", period: "2020.07 ~ 2021.12", funding: "과학기술정보통신부", status: "Finished" },
+    { title: "스마트 에이징을 위한 엣지 컴퓨팅-인공지능기반 일상생활수행능력 평가 기술 개발", period: "2020.06 ~ 2023.02", funding: "과학기술정보통신부", status: "Finished" },
+    { title: "ICT기반 지능형 이동지원 서비스 모델 디자인 및 시나리오 구축", period: "2020.04 ~ 2020.12", funding: "보건복지부", status: "Finished" },
+    { title: "압력센서를 이용한 잭서포트 작용 하중 모니터링 기법 개발", period: "2019.11 ~ 2021.05", funding: "과기부/행정안전부", status: "Finished" },
+    { title: "해양생태계 교란생물과 유해해양생물의 관리기술개발", period: "2019.09 ~ 2022.02", funding: "해양수산부", status: "Finished" }
+  ];
+
+  const FALLBACK_PEOPLE = [
+    { name: "Gyuwon", role: "Principal Investigator", since: "Since 2019", img: "avatars/gyuwon.png" },
+    { name: "Seryeun", role: "Researcher", since: "Since 2020", img: "avatars/seryeun.png" },
+    { name: "Yunjeong", role: "Researcher", since: "Since 2021", img: "avatars/yunjeong.png" },
+    { name: "Jung Hyun", role: "Researcher", since: "Since 2021", img: "avatars/junghyun.png" },
+    { name: "Jiwoo", role: "Researcher", since: "Since 2024", img: "avatars/jiwoo.png" },
+    { name: "Dasom", role: "Researcher", since: "Since 2024", img: "avatars/dasom.png" },
+    { name: "Kwanhoon", role: "Researcher", since: "Since 2024", img: "avatars/kwanhoon.png" }
+  ];
+
+  const FALLBACK_ALUMNI = [
+    { name: "Jaewoon", role: "Researcher", since: "2019-12 ~ 2020-02", img: "avatars/jaewoon.png" },
+    { name: "Byunghyun", role: "Researcher", since: "2020-09 ~ 2021-02", img: "avatars/byunghyun.png" },
+    { name: "Hyewon", role: "Researcher", since: "2020-10 ~ 2020-12", img: "avatars/hyewon.png" },
+    { name: "Hyunjun", role: "Researcher", since: "2020-03 ~ 2021-05", img: "avatars/hyunjun.png" },
+    { name: "Jinung", role: "Researcher", since: "2021-01 ~ 2021-06", img: "avatars/jinung.png" }
+  ];
+
+  let STATE = {
+    news: FALLBACK_NEWS,
+    projects: FALLBACK_PROJECTS,
+    people: FALLBACK_PEOPLE,
+    alumni: FALLBACK_ALUMNI
+  };
+
+  function esc(str) {
+    return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i], next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { cell += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === ',') { row.push(cell); cell = ""; }
+        else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ""; }
+        else if (ch !== '\r') { cell += ch; }
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    if (rows.length < 2) return [];
+    const headers = rows[0].map(h => h.trim().toLowerCase());
+    return rows.slice(1).filter(r => r.some(v => v.trim())).map(r => {
+      const obj = {};
+      headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+      return obj;
+    });
+  }
+
+  async function fetchSheetTab(sheetId, tabName) {
+    const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return parseCSV(await res.text());
+  }
+
+  function renderNews() {
+    document.getElementById("newsCarousel").innerHTML = STATE.news.map(n => {
+      const tag = n.link ? "a" : "article";
+      const attrs = n.link ? `href="${esc(n.link)}" target="_blank" rel="noopener noreferrer"` : "";
+      const img = n.image || "news-data.png";
+      return `
+        <${tag} class="news-card" ${attrs}>
+          <img src="${esc(img)}" alt="${esc(n.title)}">
+          <div class="news-card-body">
+            <p class="news-meta">${esc(n.date)}${n.category ? " · " + esc(n.category) : ""}</p>
+            <h3 class="news-title">${esc(n.title)}</h3>
+            <p class="news-foot">${esc(n.summary)}</p>
+          </div>
+        </${tag}>
+      `;
+    }).join("");
+  }
+
+  function renderStats() {
+    const total = STATE.projects.length;
+    const ongoing = STATE.projects.filter(p => (p.status || "").toLowerCase() === "ongoing").length;
+    const finished = STATE.projects.filter(p => (p.status || "").toLowerCase() === "finished").length;
+    const members = STATE.people.length;
+
+    const counts = {};
+    STATE.projects.forEach(p => {
+      const k = (p.funding || "기타").trim();
+      if (!k) return;
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    const topFunding = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+
+    document.getElementById("statTotal").textContent = total;
+    document.getElementById("chipAll").textContent = `All (${total})`;
+    document.getElementById("chipOngoing").textContent = `Ongoing (${ongoing})`;
+    document.getElementById("chipFinished").textContent = `Finished (${finished})`;
+
+    const cells = [
+      { label: "Ongoing", val: ongoing, lead: true },
+      { label: "Finished", val: finished },
+      { label: "Members", val: members },
+      ...topFunding.map(([label, val]) => ({ label: label.replace("과학기술정보통신부", "과기정통부"), val }))
+    ];
+    document.getElementById("statGrid").innerHTML = cells.map(c => `
+      <div class="stat-cell${c.lead ? " lead" : ""}">
+        <span class="stat-label">${esc(c.label)}</span>
+        <span class="stat-val">${c.val}</span>
+      </div>
+    `).join("");
+  }
+
+  let currentStatus = "all";
+  let currentQuery = "";
+
+  function renderProjects() {
+    const q = currentQuery.trim().toLowerCase();
+    const filtered = STATE.projects.filter(p => {
+      const st = (p.status || "").toLowerCase();
+      const okStatus = currentStatus === "all" || st === currentStatus.toLowerCase();
+      const okQuery = !q || (p.title || "").toLowerCase().includes(q) || (p.funding || "").toLowerCase().includes(q);
+      return okStatus && okQuery;
+    });
+    const projectList = document.getElementById("projectList");
+    if (!filtered.length) {
+      projectList.innerHTML = '<div style="padding: 28px 6px; color: var(--muted); font-size: 14px;">조건에 맞는 과제가 없습니다.</div>';
+      return;
+    }
+    projectList.innerHTML = filtered.map(p => {
+      const cls = (p.status || "").toLowerCase() === "ongoing" ? "ongoing" : "finished";
+      return `
+        <article class="project-row">
+          <div class="project-title">${esc(p.title)}</div>
+          <div class="project-meta-cell project-period">${esc(p.period)}</div>
+          <div class="project-meta-cell project-funding">${esc(p.funding)}</div>
+          <span class="status-badge ${cls}">${esc(p.status)}</span>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function renderPeople() {
+    document.getElementById("memberGrid").innerHTML = STATE.people.map(m => `
+      <article class="person-card">
+        <img class="person-avatar" src="${esc(m.img || 'dslab.png')}" alt="${esc(m.name)}">
+        <div class="person-role">${esc(m.role)}</div>
+        <div class="person-name">${esc(m.name)}</div>
+        <div class="person-since">${esc(m.since)}</div>
+      </article>
+    `).join("");
+
+    document.getElementById("alumniGrid").innerHTML = STATE.alumni.map(m => `
+      <article class="alumni-card">
+        <img class="person-avatar" src="${esc(m.img || 'dslab.png')}" alt="${esc(m.name)}">
+        <div class="person-name">${esc(m.name)}</div>
+        <div class="person-since">${esc(m.since)}</div>
+      </article>
+    `).join("");
+  }
+
+  function renderAll() {
+    renderNews();
+    renderStats();
+    renderProjects();
+    renderPeople();
+  }
+
+  // Sticky topbar state
+  const topbar = document.getElementById("topbar");
+  const onScroll = () => topbar.classList.toggle("scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Respect Data Saver mode: show poster image only
+  const heroVideo = document.getElementById("heroVideo");
+  if (heroVideo && navigator.connection && navigator.connection.saveData) {
+    heroVideo.remove();
+  }
+
+  document.querySelectorAll(".chip[data-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".chip[data-status]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentStatus = btn.dataset.status;
+      renderProjects();
+    });
+  });
+
+  const searchInput = document.getElementById("projectSearch");
+  searchInput.addEventListener("input", () => {
+    currentQuery = searchInput.value;
+    renderProjects();
+  });
+
+  document.querySelectorAll("[data-filter-jump]").forEach(card => {
+    card.addEventListener("click", () => {
+      const kw = card.dataset.filterJump;
+      searchInput.value = kw;
+      currentQuery = kw;
+      currentStatus = "all";
+      document.querySelectorAll(".chip[data-status]").forEach(b => b.classList.toggle("active", b.dataset.status === "all"));
+      renderProjects();
+    });
+  });
+
+  renderAll();
+
+  // Live Google Sheets sync (when config.js has SHEET_ID)
+  (async () => {
+    const cfg = window.DSLAB_CONFIG || {};
+    if (!cfg.SHEET_ID) return;
+    try {
+      const [news, projects, people, alumni] = await Promise.all([
+        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.news),
+        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.projects),
+        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.people),
+        fetchSheetTab(cfg.SHEET_ID, cfg.TABS.alumni)
+      ]);
+      if (news.length) STATE.news = news;
+      if (projects.length) STATE.projects = projects;
+      if (people.length) STATE.people = people;
+      if (alumni.length) STATE.alumni = alumni;
+      renderAll();
+    } catch (e) {
+      console.warn("Google Sheets sync skipped, using built-in data:", e);
+    }
+  })();
+</script>
 </body>
 </html>
