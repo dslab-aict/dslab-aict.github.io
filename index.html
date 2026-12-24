@@ -2288,7 +2288,7 @@
             <div class="project-period">${esc(formatPeriod(p.period))}</div>
             <div class="project-funding">
               <div class="project-funding-main">${esc(p.funding)}</div>
-              ${agency ? `<div class="project-agency">Managing: ${esc(agency)}</div>` : ""}
+              ${agency ? `<div class="project-agency">(${esc(agency)})</div>` : ""}
             </div>
             <span class="status-badge ${isOngoing ? "ongoing" : ""}">${isOngoing ? "Ongoing" : "Finished"}</span>
           </article>
