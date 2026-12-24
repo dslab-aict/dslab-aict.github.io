@@ -133,30 +133,6 @@
     }
     .nav a.active::after,
     .nav a:hover::after { transform: scaleX(1); }
-    .nav a.nav-join {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--accent);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #ffffff;
-      font-weight: 700;
-      opacity: 1;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-    .nav a.nav-join::after { display: none; }
-    .nav a.nav-join:hover {
-      background: #3a7466;
-      border-color: #ffffff;
-      transform: translateY(-1px);
-      opacity: 1;
-    }
-    .topbar.scrolled .nav a.nav-join {
-      border-color: var(--accent);
-      box-shadow: 0 3px 10px rgba(45, 90, 79, 0.22);
-    }
 
     /* Mobile Hamburger & Drawer */
     .menu-toggle {
@@ -205,17 +181,6 @@
     }
     .mobile-menu a:last-child { border-bottom: none; }
     .mobile-menu a.active { opacity: 1; font-weight: 700; }
-    .mobile-menu a.mobile-join {
-      margin-top: 10px;
-      padding: 12px 14px;
-      text-align: center;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 700;
-      opacity: 1;
-      border-bottom: none;
-    }
 
     /* Hero */
     .hero {
@@ -1494,7 +1459,6 @@
         <a href="#projects">Projects</a>
         <a href="#people">People</a>
         <a href="#contact">Contact</a>
-        <a href="join.html" class="nav-join">We're Hiring ↗</a>
       </nav>
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1509,7 +1473,6 @@
     <a href="#projects">Projects</a>
     <a href="#people">People</a>
     <a href="#contact">Contact</a>
-    <a href="join.html" class="mobile-join">We're Hiring · 지원 안내 (KR) ↗</a>
   </nav>
 
   <!-- Hero -->
