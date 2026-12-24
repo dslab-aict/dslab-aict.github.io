@@ -2276,12 +2276,12 @@
       const isAlumni = kind === "alumni";
       const imgPath = normalizeAssetPath(person.img || person.image);
       const links = buildProfileLinks(person);
-      const affiliation = person.affiliation || person.org || "";
+      const affiliationItems = parseCvItems(person.affiliation || person.org || "");
       const rawInterests = person.interests || person.research || person.keywords || "";
       const tags = rawInterests ? rawInterests.split(/[,;/]/).map(s => s.trim()).filter(Boolean) : [];
       const educationItems = parseCvItems(person.education || person.edu || "");
       const experienceItems = parseCvItems(person.experience || person.exp || person.career || "");
-      const hasAnyDetails = Boolean(affiliation || educationItems.length || experienceItems.length || tags.length || links.length);
+      const hasAnyDetails = Boolean(affiliationItems.length || educationItems.length || experienceItems.length || tags.length || links.length);
 
       document.getElementById("modalBody").innerHTML = `
         <div class="modal-head">
@@ -2292,10 +2292,12 @@
             ${person.since ? `<div class="modal-period">${esc(person.since)}</div>` : ""}
           </div>
         </div>
-        ${affiliation ? `
+        ${affiliationItems.length ? `
           <div class="modal-section">
             <div class="modal-label">Affiliation</div>
-            <div class="modal-text">${esc(affiliation)}</div>
+            ${affiliationItems.length === 1
+              ? `<div class="modal-text">${esc(affiliationItems[0])}</div>`
+              : `<ul class="modal-cv-list">${affiliationItems.map(item => `<li>${esc(item)}</li>`).join("")}</ul>`}
           </div>
         ` : ""}
         ${educationItems.length ? `
